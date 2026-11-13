@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { FaCode, FaUniversity, FaMapMarkerAlt } from 'react-icons/fa';
-import { AHMXD_SITE } from '@/content/career';
+import { AHMXD_SITE, ABM_SITE, EDISON_SITE } from '@/content/career';
 
 export default function About() {
   return (
@@ -24,7 +24,7 @@ export default function About() {
         </motion.div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[800px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-[minmax(390px,auto)_minmax(390px,auto)] gap-6">
           
           {/* 1. Main Bio (Large, Top Left) */}
           <motion.div 
@@ -39,12 +39,12 @@ export default function About() {
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                 The Narrative
              </h3>
-             <div className="space-y-6 text-lg md:text-xl text-muted leading-relaxed font-light">
+             <div className="space-y-6 text-lg xl:text-xl text-muted leading-relaxed font-light">
                 <p>
                   I am the founder and principal engineer of <a href={AHMXD_SITE} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:text-accent2 transition-colors">AHMXD Technologies</a>, an independent web and IT practice in Calgary, and a <span className="text-accent font-medium">Software Development graduate from Southern Alberta Institute of Technology (SAIT)</span>, currently completing a <span className="text-accent2 font-medium">Bachelor of Computer Information Systems</span> at Mount Royal University.
                 </p>
                 <p>
-                  My experience spans <span className="text-foreground">full-stack development</span>, <span className="text-foreground">DevOps-driven infrastructure</span>, and advanced home-lab environments. Backed by years in customer-facing roles, I bridge complex engineering and end-user accessibility.
+                  My work spans <span className="text-accent font-medium">full-stack development</span>, <span className="text-accent2 font-medium">self-hosted infrastructure</span>, and the operations that keep both running. By day I&apos;m on the marketing side at <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM</a> and <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> &mdash; <span className="text-accent font-medium">SEO</span>, <span className="text-accent2 font-medium">Zoho CRM administration</span>, and automating the repetitive parts of the team&apos;s workflow. Before that, years in customer-facing roles taught me to explain systems to the people who depend on them.
                 </p>
              </div>
           </motion.div>
@@ -120,14 +120,24 @@ export default function About() {
                 Capabilities
              </h3>
 
-             {/* Deliberately domains, not a wall of logos. The detail — with
-                 provenance and links to the work that proves each one — lives
-                 in the Capabilities section rather than being flattened into
-                 pills of equal weight here. */}
+             {/* A quick scan of what I do. Each has an entry — with provenance
+                 and a link to the work that proves it — in the Capabilities
+                 section, which "See the evidence" points to. */}
              <div className="relative z-10 flex flex-wrap gap-2 mb-6">
-                {['Infrastructure & Storage', 'Networking', 'Software', 'Operations'].map((domain) => (
-                   <span key={domain} className="px-3 py-1.5 text-xs font-medium text-foreground bg-background border border-border-subtle rounded-lg shadow-sm">
-                      {domain}
+                {[
+                   'Linux & ZFS',
+                   'Docker',
+                   'Networking',
+                   'Full-stack web',
+                   'Python & TypeScript',
+                   'Incident response',
+                   'Backup & recovery',
+                   'SEO',
+                   'Zoho CRM',
+                   'Automation',
+                ].map((capability) => (
+                   <span key={capability} className="px-3 py-1.5 text-xs font-medium text-foreground bg-background border border-border-subtle rounded-lg shadow-sm">
+                      {capability}
                    </span>
                 ))}
             </div>

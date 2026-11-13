@@ -202,4 +202,35 @@ export const skillDomains: SkillDomain[] = [
       },
     ],
   },
+  {
+    id: 'business',
+    label: 'Web & Business Systems',
+    blurb: 'The systems a business actually runs on — being found, and keeping track of the people who find it.',
+    skills: [
+      {
+        name: 'SEO',
+        tier: 'professional',
+        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        note: 'On-page optimization — titles, meta descriptions, headings, URLs, alt text — plus keyword and competitor research, site audits and Google Business Profile.',
+      },
+      {
+        name: 'Google Analytics & Search Console',
+        tier: 'professional',
+        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        note: 'Tracking rankings and traffic, and reporting on what moved.',
+      },
+      {
+        name: 'CRM administration',
+        tier: 'professional',
+        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        note: 'Zoho CRM — fields, layouts, workflows and data upkeep for a team that runs on it.',
+      },
+      {
+        name: 'Workflow automation',
+        tier: 'professional',
+        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        note: 'Automations that take repetitive manual steps off the marketing and admissions teams.',
+      },
+    ],
+  },
 ];

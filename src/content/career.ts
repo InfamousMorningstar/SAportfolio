@@ -14,6 +14,8 @@ export interface Role {
   id: string;
   title: string;
   company: string;
+  /** Employer site(s). Each label must appear verbatim in `company` to be linked. */
+  companyLinks?: { label: string; href: string }[];
   location: string;
   /** Display string. */
   period: string;
@@ -39,35 +41,47 @@ export interface Role {
  */
 export const AHMXD_SITE = 'https://ahmxdtechnologies.ca';
 
+/** ABM College and Edison College — two colleges under the same management. */
+export const ABM_SITE = 'https://www.abmcollege.com';
+export const EDISON_SITE = 'https://edisoncollege.ca';
+
 export const roles: Role[] = [
   {
     id: 'EXP-01',
-    title: 'Admissions Advisor',
-    company: 'ABM College',
+    title: 'SEO Assistant',
+    company: 'ABM & Edison College',
+    companyLinks: [
+      { label: 'ABM', href: ABM_SITE },
+      { label: 'Edison College', href: EDISON_SITE },
+    ],
     location: 'Calgary, AB',
     period: 'Oct 2026 - Present',
     startedAt: '2026-10',
     type: 'Full-Time',
-    roleCode: 'ADM-Advisor',
+    roleCode: 'SEO-Ops',
     description:
-      'Admissions at ABM College, a private career college. I guide prospective students from first inquiry to enrolment — matching them to the right program, walking them through requirements and keeping the process moving. Held alongside running AHMXD Technologies.',
+      'Marketing-side work at ABM College and Edison College, two private career colleges under the same management. I joined in admissions in October 2026 and moved to SEO in November: on-page optimization, keyword research and search reporting across the college site. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
     glance: {
-      scope: 'Admissions',
-      focus: 'Student-facing',
+      scope: 'SEO · CRM',
+      tools: 'GA · Zoho',
       overlap: 'Held with AHMXD',
     },
     responsibilities: [
-      'Advise prospective students on program options, admission requirements and career outcomes',
-      'Guide applicants through the application and enrolment process from first inquiry onward',
-      'Follow up on inquiries by phone, email and in person, and keep applicant records current',
-      'Coordinate with other college departments so applicants get complete answers',
+      'Optimize site content for search — page titles, meta descriptions, headings, URLs and image alt text',
+      'Run keyword and competitor research to shape website content and blog topics',
+      'Track rankings and traffic in Google Analytics and Search Console, and report on SEO performance',
+      'Audit the site for SEO issues and broken links; support link-building and Google Business Profile updates',
+      'Administer Zoho CRM — fields, layouts, workflows and data upkeep for the teams that rely on it',
+      'Build automations that replace repetitive manual steps in marketing and admissions processes',
+      'Joined as an Admissions Advisor (Oct 2026), guiding prospective students from first inquiry to enrolment',
     ],
-    stack: ['Student Advising', 'Enrolment', 'Communication', 'Records Mgmt'],
+    stack: ['SEO', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
   },
   {
     id: 'EXP-02',
     title: 'Founder & Principal Engineer',
     company: 'AHMXD Technologies',
+    companyLinks: [{ label: 'AHMXD Technologies', href: AHMXD_SITE }],
     location: 'Calgary, AB',
     period: '2026 - Present',
     startedAt: '2026-09',
@@ -221,5 +235,5 @@ export const profile = {
   github: 'github.com/InfamousMorningstar',
   linkedin: 'linkedin.com/in/salman-ahmad-6788811b6',
   summary:
-    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary. Software Development graduate (SAIT) completing a BSc in Computer Information Systems at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS — including the drive enclosure, which I fabricated myself — and document its architecture, trade-offs and failures rather than only its successes. Looking for a DevOps, SRE or infrastructure role.',
+    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary, currently also handling SEO, Zoho CRM administration and workflow automation at ABM and Edison College. Software Development graduate (SAIT) completing a BSc in Computer Information Systems at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS — including the drive enclosure, which I fabricated myself — and document its architecture, trade-offs and failures rather than only its successes. Looking for a DevOps, SRE or infrastructure role.',
 };

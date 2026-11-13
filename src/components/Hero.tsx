@@ -43,10 +43,15 @@ export default function Hero() {
                 Software <span className="font-serif italic text-accent">Developer</span>,<br/>
                 Systems <span className="font-serif italic text-accent2">Builder</span>.
             </h2>
-            <p className="text-muted text-base md:text-xl leading-relaxed mb-6 md:mb-8">
+            <p className="text-muted text-base md:text-xl leading-relaxed mb-3 md:mb-4">
                 I build software, run infrastructure, and figure out what breaks in between. From
                 full-stack applications to self-hosted systems, networking, containers, and automation
                 &mdash; I learn by building, breaking, troubleshooting, and documenting real systems.
+            </p>
+            {/* The day-job skills, kept as an aside so they widen the picture
+                without diluting the headline above. */}
+            <p className="font-mono text-[11px] md:text-xs tracking-wide text-muted-soft mb-6 md:mb-8">
+                <span className="text-accent">{'//'}</span> also: SEO that ranks &middot; CRMs that behave &middot; automating the boring bits
             </p>
             
             <div className="flex justify-end mb-6 md:mb-8">

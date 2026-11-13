@@ -2,11 +2,33 @@
 
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaBriefcase, FaTerminal } from 'react-icons/fa';
-import { roles } from '@/content/career';
+import { FaBriefcase, FaTerminal, FaExternalLinkAlt } from 'react-icons/fa';
+import { roles, type Role } from '@/content/career';
 
 // Rendered from the shared career data so the site and /resume cannot drift.
 const experiences = roles;
+
+/** Turns each `companyLinks` label found in the company name into a link. */
+function linkCompany(company: string, links: Role['companyLinks']) {
+  if (!links?.length) return company;
+  const pattern = new RegExp(`(${links.map((l) => l.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`);
+  return company.split(pattern).map((part, i) => {
+    const link = links.find((l) => l.label === part);
+    if (!link) return part;
+    return (
+      <a
+        key={i}
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1 underline decoration-accent/40 underline-offset-4 hover:text-accent2 hover:decoration-accent2 transition-colors"
+      >
+        {part}
+        <FaExternalLinkAlt className="text-[10px]" aria-hidden />
+      </a>
+    );
+  });
+}
 
 
 // ----------------------------------------------------------------------
@@ -125,7 +147,7 @@ export default function Experience() {
                         <h3 className="text-3xl font-bold text-foreground mb-2">{selectedExp.title}</h3>
                         <div className="flex items-center gap-2 text-accent text-lg">
                           <FaBriefcase />
-                          <span>{selectedExp.company}</span>
+                          <span>{linkCompany(selectedExp.company, selectedExp.companyLinks)}</span>
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
