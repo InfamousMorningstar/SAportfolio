@@ -73,5 +73,3 @@ INFO: task txg_sync:1042 blocked for more than 120 seconds.`,
 
 export const incidentsFor = (system: string) =>
   incidents.filter((i) => i.system === system);
-
-export const getIncident = (id: string) => incidents.find((i) => i.id === id);

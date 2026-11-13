@@ -49,3 +49,6 @@ Thumbs.db
 PORTFOLIO_AUDIT.md
 CONTENT_INTERVIEW.md
 DRAFT_ANSWERS.md
+
+# Playwright MCP screenshots and logs
+.playwright-mcp/
