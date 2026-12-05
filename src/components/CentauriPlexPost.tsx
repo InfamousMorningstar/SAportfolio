@@ -31,7 +31,7 @@ interface CentauriPlexPostProps {
 export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5, ease: [0.77, 0, 0.175, 1] }}
@@ -140,7 +140,7 @@ export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
 
         {/* Header */}
         <motion.header
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.77, 0, 0.175, 1] }}
           className="mb-12"
@@ -207,7 +207,7 @@ export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
 
         {/* Content */}
         <motion.article
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="prose prose-invert prose-lg max-w-none"
@@ -217,13 +217,13 @@ export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
             <h2 className="text-3xl font-bold mb-6 text-cyan-400">1. System Overview</h2>
             <div className="text-muted leading-relaxed space-y-4">
               <p>
-                My Centauri Plex Automation System is a production-grade user lifecycle management platform that I built to handle
+                My Centauri Plex Automation System was a user lifecycle management system I built to handle
                 everything from welcoming new users to automated cleanup of inactive accounts. What started as a simple
                 script grew into a lifecycle suite that ran for 61 users with almost no day-to-day intervention.
               </p>
               <p>
                 I built this system with Python, integrated it with Tautulli for activity tracking, and leveraged the Plex.tv API for user
-                management. It runs autonomously via cron jobs on my server, requiring virtually zero manual intervention.
+                management. It ran on cron jobs on my server and needed almost no day-to-day attention.
               </p>
             </div>
 
@@ -565,8 +565,8 @@ export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
               <div className="bg-gradient-to-br from-cyan-900/20 to-blue-900/20 border border-cyan-400/30 rounded-lg p-6">
                 <h3 className="text-lg font-semibold text-cyan-300 mb-3">🔧 Hands-off Operation</h3>
                 <p className="text-muted text-sm">
-                  Zero manual intervention required. System runs autonomously via cron jobs. Only setup and protected
-                  user list require human input.
+                  Ran on cron jobs with no daily attention once configured. Only setup and the protected-user
+                  list needed human input.
                 </p>
               </div>
 
@@ -616,7 +616,7 @@ export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
             <h2 className="text-3xl font-bold mb-6 text-cyan-400">Final Thoughts</h2>
             <div className="text-muted leading-relaxed space-y-4">
               <p>
-                Building my Centauri Plex Automation System was an exercise in production-grade infrastructure automation.
+                Building my Centauri Plex Automation System was an exercise in infrastructure automation.
                 What started as "I need to clean up inactive users" evolved into a comprehensive user lifecycle management
                 platform that I designed to handle onboarding, activity tracking, warnings, and automated cleanup with professional
                 communications throughout.
@@ -634,9 +634,8 @@ export default function CentauriPlexPost({ onBack }: CentauriPlexPostProps) {
 
             <div className="bg-gradient-to-r from-cyan-900/30 via-blue-900/30 to-purple-900/30 border border-cyan-400/30 rounded-lg p-6 mt-6">
               <div className="text-center space-y-2">
-                <p className="text-xl font-semibold text-cyan-300">System Status: 🟢 Fully Operational</p>
+                <p className="text-xl font-semibold text-cyan-300">System Status: Retired (2026)</p>
                 <p className="text-muted text-sm">Last Tested: October 29, 2025</p>
-                <p className="text-muted text-sm">Next Cleanup: Daily at 3:00 AM</p>
                 <p className="text-muted text-sm font-mono">Powered by Linux, RAID-Z, and sheer stubbornness 🍿</p>
               </div>
             </div>

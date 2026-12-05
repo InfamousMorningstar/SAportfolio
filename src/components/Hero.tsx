@@ -22,7 +22,7 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-[1920px] mx-auto md:min-h-[70vh] flex flex-col justify-between gap-10 md:gap-0">
         
         {/* Top/Left: Massive Name */}
-        <motion.div style={{ y: y1 }} className="relative">
+        <motion.div style={{ y: y1 }} data-scroll-fx className="relative">
             <h1 className="text-[17vw] md:text-[min(11vw,210px)] font-black leading-[0.85] tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-foreground via-foreground/80 to-muted select-none">
                 SALMAN<br/>
                 <span className="ml-[15vw] md:ml-[min(15vw,290px)]">AHMAD</span>
@@ -30,7 +30,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Bottom/Right: Role & Intro - Offset */}
-        <motion.div style={{ y: y2 }} className="self-end text-right max-w-lg md:max-w-2xl relative mt-auto">
+        <motion.div style={{ y: y2 }} data-scroll-fx className="self-end text-right max-w-lg md:max-w-2xl relative mt-auto">
             <a
                 href={AHMXD_SITE}
                 target="_blank"
@@ -44,14 +44,15 @@ export default function Hero() {
                 Systems <span className="font-serif italic text-accent2">Builder</span>.
             </h2>
             <p className="text-muted text-base md:text-xl leading-relaxed mb-3 md:mb-4">
-                I build software, run infrastructure, and figure out what breaks in between. From
-                full-stack applications to self-hosted systems, networking, containers, and automation
-                &mdash; I learn by building, breaking, troubleshooting, and documenting real systems.
+                I build websites and web apps for clients, run a self-hosted Linux server and write
+                up what breaks, and do SEO and web development for ABM College, Edison College and Alivio Care. IT Software Development
+                diploma from SAIT; Bachelor of Computer Information Systems at Mount Royal University,
+                paused for work.
             </p>
             {/* The day-job skills, kept as an aside so they widen the picture
                 without diluting the headline above. */}
             <p className="font-mono text-[11px] md:text-xs tracking-wide text-muted-soft mb-6 md:mb-8">
-                <span className="text-accent">{'//'}</span> also: SEO that ranks &middot; CRMs that behave &middot; automating the boring bits
+                <span className="text-accent">{'//'}</span> also: technical SEO &middot; Zoho CRM administration &middot; workflow automation
             </p>
             
             <div className="flex justify-end mb-6 md:mb-8">
@@ -66,9 +67,9 @@ export default function Hero() {
             </div>
 
             <div className="flex justify-end gap-6 text-2xl md:text-3xl text-muted-soft">
-                <a href="https://github.com/InfamousMorningstar" target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:scale-110 transition-all duration-300"><FaGithub /></a>
-                <a href="https://www.linkedin.com/in/salman-ahmad-6788811b6/" target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:scale-110 transition-all duration-300"><FaLinkedin /></a>
-                <a href="mailto:s.ahmad0147@gmail.com" className="hover:text-accent2 hover:scale-110 transition-all duration-300"><FaEnvelope /></a>
+                <a href="https://github.com/InfamousMorningstar" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="hover:text-foreground hover:scale-110 transition-all duration-300"><FaGithub /></a>
+                <a href="https://www.linkedin.com/in/salman-ahmad-6788811b6/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="hover:text-accent hover:scale-110 transition-all duration-300"><FaLinkedin /></a>
+                <a href="mailto:s.ahmad0147@gmail.com" aria-label="Email Salman" className="hover:text-accent2 hover:scale-110 transition-all duration-300"><FaEnvelope /></a>
             </div>
         </motion.div>
 

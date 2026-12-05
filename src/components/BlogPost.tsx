@@ -32,7 +32,7 @@ interface BlogPostProps {
 export default function BlogPost({ onBack }: BlogPostProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5, ease: [0.77, 0, 0.175, 1] }}
@@ -148,7 +148,7 @@ export default function BlogPost({ onBack }: BlogPostProps) {
 
         {/* Header */}
         <motion.header
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.77, 0, 0.175, 1] }}
           className="mb-12"
@@ -182,11 +182,24 @@ export default function BlogPost({ onBack }: BlogPostProps) {
 
         {/* Content */}
         <motion.article
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="prose prose-invert prose-lg max-w-none"
         >
+          {/* Update pointer: Centauri became ARCTURUS */}
+          <div className="mb-10 rounded-lg border border-rose-400/30 bg-rose-500/10 p-5 not-prose">
+            <p className="text-sm leading-relaxed text-muted">
+              <span className="font-semibold text-rose-300">Update, December 2026:</span> this box has since been
+              rebuilt with more storage and renamed ARCTURUS: a 58 TB migration to get hardlinks working, a live ops
+              dashboard, and an AI watch officer. The sequel:{' '}
+              <a href="/blog/project-arcturus/" className="text-rose-300 underline underline-offset-4">
+                Project ARCTURUS
+              </a>
+              .
+            </p>
+          </div>
+
           {/* Section 1: The Origin Story */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold mb-6 text-accent">1. The Origin Story</h2>

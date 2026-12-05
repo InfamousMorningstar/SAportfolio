@@ -18,8 +18,8 @@
   --muted: 113 113 122; /* zinc-500 */
   --muted-soft: 82 82 91; /* zinc-600 */
   --accent: 124 58 237; /* violet-600 */
-  --accent2: 13 148 136; /* teal-600 */
-  --secondary: 8 145 178; /* cyan-600 */
+  --accent2: 15 118 110; /* teal-700: teal-600 was 3.7:1 on white */
+  --secondary: 14 116 144; /* cyan-700: cyan-600 was 3.7:1 on white */
   --surface: 250 250 250; /* zinc-50 */
   --surface-strong: 244 244 245; /* zinc-100 */
   --surface-card: 255 255 255;
@@ -121,5 +121,13 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Scroll-linked fades and parallax are motion values written straight to
+     inline styles, which MotionConfig reducedMotion="user" does not touch.
+     Pin them at rest; !important is what outranks an inline style. */
+  [data-scroll-fx] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

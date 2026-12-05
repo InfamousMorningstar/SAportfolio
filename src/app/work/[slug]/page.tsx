@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { caseStudies, getCaseStudy } from '@/content/case-studies';
 import { incidentsFor } from '@/content/incidents';
 import { CaseStudy } from '@/components/CaseStudy';
+import { sharedOpenGraph, sharedTwitter } from '@/app/shared-metadata';
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -25,13 +26,14 @@ export async function generateMetadata({
     description: study.summary,
     alternates: { canonical: url },
     openGraph: {
+      ...sharedOpenGraph,
       type: 'article',
       title: `${study.title} — ${study.summary}`,
       description: study.problem,
       url,
     },
     twitter: {
-      card: 'summary_large_image',
+      ...sharedTwitter,
       title: study.title,
       description: study.summary,
     },
@@ -48,5 +50,9 @@ export default async function CaseStudyPage({
 
   if (!study) notFound();
 
-  return <CaseStudy study={study} incidents={incidentsFor(slug)} />;
+  return (
+    <main>
+      <CaseStudy study={study} incidents={incidentsFor(slug)} />
+    </main>
+  );
 }

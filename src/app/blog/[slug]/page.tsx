@@ -7,6 +7,8 @@ import BlogPost from '@/components/BlogPost';
 import HybridEdgePost from '@/components/HybridEdgePost';
 import CentauriPlexPost from '@/components/CentauriPlexPost';
 import CDNCaptainPost from '@/components/CDNCaptainPost';
+import ArcturusPost from '@/components/ArcturusPost';
+import { sharedOpenGraph, sharedTwitter } from '@/app/shared-metadata';
 
 /*
  * Real routes, one per post.
@@ -23,6 +25,7 @@ const POST_COMPONENTS: Record<string, React.ComponentType> = {
   'hybrid-edge-storage': HybridEdgePost,
   'centauri-plex-automation': CentauriPlexPost,
   'cdn-captain-bot': CDNCaptainPost,
+  'project-arcturus': ArcturusPost,
 };
 
 export function generateStaticParams() {
@@ -47,6 +50,7 @@ export async function generateMetadata({
     keywords: post.tags,
     alternates: { canonical: url },
     openGraph: {
+      ...sharedOpenGraph,
       type: 'article',
       title: post.title,
       description: post.excerpt,
@@ -56,7 +60,7 @@ export async function generateMetadata({
       tags: post.tags,
     },
     twitter: {
-      card: 'summary_large_image',
+      ...sharedTwitter,
       title: post.title,
       description: post.excerpt,
     },
@@ -74,8 +78,12 @@ export default async function PostPage({
 
   if (!post || !PostBody) notFound();
 
+  // The posts were written for the dark palette: slate gradients behind
+  // cyan/emerald/violet-300 text. Under the light theme the gradient start
+  // put zinc-950 text on slate-950 (about 1:1). Scoping `.dark` here gives
+  // them the dark tokens whatever the site-wide theme is.
   return (
-    <>
+    <main className="dark bg-background text-foreground">
       <div className="container mx-auto px-6 pt-24 max-w-4xl">
         <Link
           href="/blog"
@@ -85,6 +93,6 @@ export default async function PostPage({
         </Link>
       </div>
       <PostBody />
-    </>
+    </main>
   );
 }

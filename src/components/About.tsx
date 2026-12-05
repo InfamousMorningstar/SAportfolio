@@ -41,10 +41,10 @@ export default function About() {
              </h3>
              <div className="space-y-6 text-lg xl:text-xl text-muted leading-relaxed font-light">
                 <p>
-                  I am the founder and principal engineer of <a href={AHMXD_SITE} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:text-accent2 transition-colors">AHMXD Technologies</a>, an independent web and IT practice in Calgary, and a <span className="text-accent font-medium">Software Development graduate from Southern Alberta Institute of Technology (SAIT)</span>, currently completing a <span className="text-accent2 font-medium">Bachelor of Computer Information Systems</span> at Mount Royal University.
+                  I am the founder and principal engineer of <a href={AHMXD_SITE} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:text-accent2 transition-colors">AHMXD Technologies</a>, an independent web and IT practice in Calgary, and a <span className="text-accent font-medium">IT Software Development graduate from the Southern Alberta Institute of Technology (SAIT)</span>, currently completing a <span className="text-accent2 font-medium">Bachelor of Computer Information Systems</span> at Mount Royal University.
                 </p>
                 <p>
-                  My work spans <span className="text-accent font-medium">full-stack development</span>, <span className="text-accent2 font-medium">self-hosted infrastructure</span>, and the operations that keep both running. By day I&apos;m on the marketing side at <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM</a> and <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> &mdash; <span className="text-accent font-medium">SEO</span>, <span className="text-accent2 font-medium">Zoho CRM administration</span>, and automating the repetitive parts of the team&apos;s workflow. Before that, years in customer-facing roles taught me to explain systems to the people who depend on them.
+                  My work spans <span className="text-accent font-medium">full-stack development</span>, <span className="text-accent2 font-medium">self-hosted infrastructure</span>, and the operations that keep both running. By day I&apos;m on the marketing side at <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM</a> and <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> &mdash; <span className="text-accent font-medium">SEO</span>, <span className="text-accent2 font-medium">Zoho CRM administration</span>, and automating the repetitive parts of the team&apos;s workflow. Before that I spent 7+ years in customer service at Circle K, which taught me to explain systems to the people who depend on them, and 11 months as an assembler at DIRTT.
                 </p>
              </div>
           </motion.div>
@@ -57,9 +57,15 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-             {/* Actual Image Background */}
-             <div 
-               className="absolute inset-0 bg-[url('/images/profile-photo-1600.avif')] bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+             {/* A real <img> rather than a CSS background, so the photo has
+                 alt text and is indexable as an image of Salman Ahmad. */}
+             {/* eslint-disable-next-line @next/next/no-img-element */}
+             <img
+               src="/images/profile-photo-1600.avif"
+               alt="Portrait of Salman Ahmad"
+               loading="lazy"
+               decoding="async"
+               className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
              />
              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
              
@@ -92,11 +98,11 @@ export default function About() {
              <div className="space-y-6">
                 <div>
                    <div className="text-base font-bold text-foreground">Southern Alberta Institute of Technology (SAIT)</div>
-                   <div className="text-sm text-muted">Software Development (Graduated)</div>
+                   <div className="text-sm text-muted">IT Software Development (Diploma)</div>
                 </div>
                 <div>
                    <div className="text-xl font-bold text-foreground">Mount Royal University</div>
-                   <div className="text-sm text-muted">BCIS (In Progress)</div>
+                   <div className="text-sm text-muted">BCIS (Paused for work)</div>
                 </div>
              </div>
           </motion.div>

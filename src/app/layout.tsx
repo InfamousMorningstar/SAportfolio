@@ -7,10 +7,11 @@ import ScrollProgressBar from '../components/ScrollProgressBar'; // Only one imp
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
+import { sharedOpenGraph, sharedTwitter } from './shared-metadata';
 import { spaceGrotesk } from './fonts';
 import Script from 'next/script';
 import { ThemeProvider } from '../components/ThemeProvider';
-import { AHMXD_SITE } from '@/content/career';
+import { roles, education } from '@/content/career';
 import SmoothScroll from '../components/SmoothScroll';
 
 const inter = Inter({
@@ -30,37 +31,24 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://portfolio.ahmxd.net'),
   title: 'Salman Ahmad // 0xPortfolio',
   description: 'Software developer and systems builder in Calgary. I build software, run infrastructure, and figure out what breaks in between — full-stack applications, self-hosted systems, networking, containers and automation, documented down to the architecture and the incidents.',
-  keywords: ['DevOps', 'Infrastructure', 'SRE', 'Linux', 'ZFS', 'TrueNAS', 'Docker', 'Self-hosted', 'Homelab', 'Networking', 'Python', 'Next.js', 'Calgary'],
+  keywords: ['Software developer', 'Web developer', 'Next.js', 'TypeScript', 'Python', 'Linux', 'System administration', 'Docker', 'ZFS', 'TrueNAS', 'Self-hosted', 'Technical SEO', 'Calgary'],
   authors: [{ name: 'Salman Ahmad' }],
   creator: 'Salman Ahmad',
   publisher: 'Salman Ahmad',
-  robots: 'index, follow',
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
+    ...sharedOpenGraph,
     type: 'website',
-    locale: 'en_US',
-    url: 'https://portfolio.ahmxd.net',
+    url: 'https://portfolio.ahmxd.net/',
     title: 'Salman Ahmad // 0xPortfolio',
     description: 'I build software, run infrastructure, and figure out what breaks in between — documented down to the architecture, the trade-offs and the incidents.',
-    siteName: 'Salman Ahmad Portfolio',
-    images: [
-      {
-        url: '/images/profile-photo-1280.webp',
-        width: 1280,
-        height: 1280,
-        alt: 'Salman Ahmad Profile Photo',
-      },
-    ],
   },
   twitter: {
-    // `summary`, not `summary_large_image`: the only OG asset is a 1280x1280
-    // square portrait, which a large-image card crops badly on both edges.
-    card: 'summary',
+    ...sharedTwitter,
     title: 'Salman Ahmad // 0xPortfolio',
     description: 'Software developer and systems builder. I build software, run infrastructure, and document what breaks in between.',
-    images: ['/images/profile-photo-1280.webp'],
   },
   alternates: {
     canonical: 'https://portfolio.ahmxd.net/',
@@ -68,38 +56,66 @@ export const metadata: Metadata = {
 };
 
 /*
- * Schema.org Person markup. The old README claimed the site had structured
- * data; it did not. This is the minimum that is both true and useful: who the
- * site is about, where else they exist, and what they do.
+ * Schema.org markup: the person the site is about and the site itself, tied
+ * together by @id. Job titles, employers and the completed credential are
+ * derived from content/career.ts, so the structured data moves with the
+ * resume instead of drifting from it (it still said "Founder" alone after the
+ * SEO role was added). The practice's site is an employer, not a profile of
+ * the person, so it lives under worksFor rather than sameAs.
  */
-const personSchema = {
+const currentRoles = roles.filter((role) => role.period.endsWith('Present'));
+
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Salman Ahmad',
-  url: 'https://portfolio.ahmxd.net',
-  email: 'mailto:s.ahmad0147@gmail.com',
-  jobTitle: 'Founder & Principal Engineer · Software Developer',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Calgary',
-    addressRegion: 'AB',
-    addressCountry: 'CA',
-  },
-  sameAs: [
-    'https://github.com/InfamousMorningstar',
-    'https://www.linkedin.com/in/salman-ahmad-6788811b6/',
-    AHMXD_SITE,
-  ],
-  knowsAbout: [
-    'Linux',
-    'ZFS',
-    'TrueNAS SCALE',
-    'Docker',
-    'Self-hosted infrastructure',
-    'Networking',
-    'Python',
-    'TypeScript',
-    'Next.js',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://portfolio.ahmxd.net/#person',
+      name: 'Salman Ahmad',
+      url: 'https://portfolio.ahmxd.net/',
+      image: 'https://portfolio.ahmxd.net/images/profile-photo-1280.webp',
+      email: 'mailto:s.ahmad0147@gmail.com',
+      jobTitle: currentRoles.map((role) => role.title),
+      worksFor: currentRoles.map((role) => ({
+        '@type': 'Organization',
+        name: role.company,
+        ...(role.companyLinks?.[0] ? { url: role.companyLinks[0].href } : {}),
+      })),
+      alumniOf: education
+        .filter((study) => study.status === 'completed')
+        .map((study) => ({ '@type': 'EducationalOrganization', name: study.institution })),
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Calgary',
+        addressRegion: 'AB',
+        addressCountry: 'CA',
+      },
+      sameAs: [
+        'https://github.com/InfamousMorningstar',
+        'https://www.linkedin.com/in/salman-ahmad-6788811b6/',
+      ],
+      knowsAbout: [
+        'Linux',
+        'ZFS',
+        'TrueNAS SCALE',
+        'Docker',
+        'Self-hosted infrastructure',
+        'Networking',
+        'Python',
+        'TypeScript',
+        'Next.js',
+        'Technical SEO',
+        'Zoho CRM',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://portfolio.ahmxd.net/#website',
+      url: 'https://portfolio.ahmxd.net/',
+      name: 'Salman Ahmad',
+      inLanguage: 'en-CA',
+      author: { '@id': 'https://portfolio.ahmxd.net/#person' },
+    },
   ],
 };
 
@@ -140,7 +156,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           // Static, author-controlled JSON with no user input in it.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <ThemeProvider>
           <SmoothScroll>

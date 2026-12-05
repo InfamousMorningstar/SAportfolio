@@ -10,8 +10,8 @@ import { education as studies } from '@/content/career';
 const education = studies.map((s) => ({
   ...s,
   icon: s.id === 'EDU-SAIT' ? <FaCode /> : <FaUniversity />,
-  statusColor: s.status === 'in-progress' ? 'text-emerald-500' : 'text-blue-500',
-  statusLabel: s.status === 'in-progress' ? 'IN_PROGRESS' : 'COMPLETED',
+  statusColor: s.status === 'in-progress' ? 'text-emerald-500' : s.status === 'paused' ? 'text-amber-500' : 'text-blue-500',
+  statusLabel: s.status === 'in-progress' ? 'IN_PROGRESS' : s.status === 'paused' ? 'PAUSED_FOR_WORK' : 'COMPLETED',
 }));
 
 

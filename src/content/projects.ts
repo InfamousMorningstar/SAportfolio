@@ -6,6 +6,9 @@ import { AHMXD_SITE } from './career';
  * too. Add a project here and it appears in the horizontal pan on the homepage
  * *and* in the generated resume, with the same tier label in both places.
  *
+ * Order matters: it is the order of the homepage cards and of the resume.
+ * Paid client builds lead, then the practice, then lab work.
+ *
  * `resumeBullets` exist because a card and a resume entry want different
  * things: the card sells, the bullets state what was built. Where they are
  * absent the resume falls back to the description.
@@ -30,49 +33,14 @@ export interface Project {
   resumeBullets?: string[];
   /** Excluded from the resume when false. */
   onResume: boolean;
+  /**
+   * Shown in Selected Works on the homepage. Everything else is listed under
+   * "Other projects" on /work, so nothing is hidden, only ordered.
+   */
+  featured: boolean;
 }
 
 export const projects: Project[] = [
-  {
-    id: 7,
-    slug: 'ahmxd',
-    title: 'AHMXD Technologies',
-    shot: '/works/ahmxd.webp',
-    category: 'Independent Practice',
-    tier: 'production',
-    description:
-      'My own web and IT practice, and the site that fronts it. Services, pricing and a six-stage engagement model are all stated up front rather than hidden behind a contact form — scope, mockup, sign-off, build, launch, support.',
-    tech: ['Next.js 16', 'TypeScript', 'Tailwind', 'Vercel'],
-    github: '',
-    demo: AHMXD_SITE,
-    caseStudy: '',
-    gradient: 'from-violet-500 to-indigo-600',
-    resumeBullets: [
-      'Founded an independent web and IT practice in Calgary — defined the services, pricing and a six-stage engagement model, and do the engineering myself.',
-      'Designed and shipped its public site: transparent pricing, a stated process, and an offering spanning sites, web applications, hosting and office IT.',
-    ],
-    onResume: true,
-  },
-  {
-    id: 1,
-    slug: 'starlight',
-    title: 'Starlight Tours',
-    shot: '/works/starlight.webp',
-    category: 'Interactive Education',
-    tier: 'lab',
-    description:
-      'An immersive educational platform documenting cases of systemic racism, built around archival research. Features WebGL animation and interactive timelines.',
-    tech: ['React 19', 'Three.js', 'WebGL', 'Vite'],
-    github: 'https://github.com/InfamousMorningstar/starlight',
-    demo: 'https://starlight-eight-ruby.vercel.app/',
-    caseStudy: '',
-    gradient: 'from-blue-600 to-cyan-500',
-    resumeBullets: [
-      'Built an interactive 3D educational experience with Three.js and React Three Fiber.',
-      'Optimised WebGL rendering of particle systems and timelines for consumer hardware.',
-    ],
-    onResume: true,
-  },
   {
     id: 2,
     slug: 'inter-freight',
@@ -93,26 +61,7 @@ export const projects: Project[] = [
       'Replaced a manual inquiry process with structured lead tracking and CARFAX report integration, giving the business one place to manage listings and enquiries.',
     ],
     onResume: true,
-  },
-  {
-    id: 3,
-    slug: 'cdn-dayz',
-    title: 'CDN DayZ',
-    shot: '/works/cdndayz.webp',
-    category: 'Community Platform',
-    tier: 'client',
-    description:
-      'Production DayZ community platform with live server status, launcher-verified mod inventories, news ingestion, and a searchable diagnostics hub for error codes. CDN_Captain is the support bot built for the same community.',
-    tech: ['Next.js 15', 'TypeScript', 'Tailwind', 'GameDig'],
-    github: '',
-    demo: 'https://cdndayz.com',
-    caseStudy: '/work/cdn-captain',
-    gradient: 'from-emerald-500 to-teal-500',
-    resumeBullets: [
-      'Paid client engagement. Community platform with live server status via GameDig, launcher-verified mod inventories, news ingestion and a searchable error-code diagnostics hub.',
-      'Also built and self-host CDN_Captain, the retrieval-first support bot serving the same community.',
-    ],
-    onResume: true,
+    featured: true,
   },
   {
     id: 6,
@@ -134,6 +83,91 @@ export const projects: Project[] = [
       'Built with accessibility in mind — skip-to-content link, descriptive alt text across the gallery, and properly labelled form fields.',
     ],
     onResume: true,
+    featured: true,
+  },
+  {
+    id: 3,
+    slug: 'cdn-dayz',
+    title: 'CDN DayZ',
+    shot: '/works/cdndayz.webp',
+    category: 'Community Platform',
+    tier: 'client',
+    description:
+      'Production DayZ community platform with live server status, launcher-verified mod inventories, news ingestion, and a searchable diagnostics hub for error codes. CDN_Captain is the support bot built for the same community.',
+    tech: ['Next.js 15', 'TypeScript', 'Tailwind', 'GameDig'],
+    github: '',
+    demo: 'https://cdndayz.com',
+    caseStudy: '/work/cdn-captain',
+    gradient: 'from-emerald-500 to-teal-500',
+    resumeBullets: [
+      'Paid client engagement. Community platform with live server status via GameDig, launcher-verified mod inventories, news ingestion and a searchable error-code diagnostics hub.',
+      'Also built and self-host CDN_Captain, the retrieval-first support bot serving the same community.',
+    ],
+    onResume: true,
+    featured: true,
+  },
+  {
+    id: 7,
+    slug: 'ahmxd',
+    title: 'AHMXD Technologies',
+    shot: '/works/ahmxd.webp',
+    category: 'Independent Practice',
+    tier: 'production',
+    description:
+      'My own web and IT practice, and the site that fronts it. Services, pricing and a six-stage engagement model are all stated up front rather than hidden behind a contact form — scope, mockup, sign-off, build, launch, support.',
+    tech: ['Next.js 16', 'TypeScript', 'Tailwind', 'Vercel'],
+    github: '',
+    demo: AHMXD_SITE,
+    caseStudy: '',
+    gradient: 'from-violet-500 to-indigo-600',
+    resumeBullets: [
+      'Founded an independent web and IT practice in Calgary — defined the services, pricing and a six-stage engagement model, and do the engineering myself.',
+      'Designed and shipped its public site: transparent pricing, a stated process, and an offering spanning sites, web applications, hosting and office IT.',
+    ],
+    onResume: true,
+    featured: true,
+  },
+  {
+    id: 5,
+    slug: 'runornope',
+    title: 'VOIDLENS (formerly RunOrNope)',
+    shot: '/works/runornope.webp',
+    category: 'Security Tooling · In progress',
+    tier: 'lab',
+    description:
+      'Work in progress: a Windows static analyzer that explains what an untrusted executable appears capable of, without ever running or uploading it. Fail-closed isolation core and PE/CLR analysis that cites exact imports, strings, and IL as evidence.',
+    tech: ['C#', '.NET', 'Static Analysis', 'Windows'],
+    github: 'https://github.com/InfamousMorningstar/VOIDLENS',
+    demo: '',
+    caseStudy: '',
+    gradient: 'from-zinc-400 to-red-600',
+    resumeBullets: [
+      'In progress: Windows static analyzer that reports what an untrusted executable appears capable of without executing or uploading it.',
+      'PE/CLR parsing that cites exact imports, strings and IL as evidence, behind a fail-closed isolation core.',
+    ],
+    onResume: true,
+    featured: false,
+  },
+  {
+    id: 1,
+    slug: 'starlight',
+    title: 'Starlight Tours',
+    shot: '/works/starlight.webp',
+    category: 'Interactive Education',
+    tier: 'lab',
+    description:
+      'An immersive educational platform documenting cases of systemic racism, built around archival research. Features WebGL animation and interactive timelines.',
+    tech: ['React 19', 'Three.js', 'WebGL', 'Vite'],
+    github: 'https://github.com/InfamousMorningstar/starlight',
+    demo: 'https://starlight-eight-ruby.vercel.app/',
+    caseStudy: '',
+    gradient: 'from-blue-600 to-cyan-500',
+    resumeBullets: [
+      'Built an interactive 3D educational experience with Three.js and React Three Fiber.',
+      'Optimised WebGL rendering of particle systems and timelines for consumer hardware.',
+    ],
+    onResume: true,
+    featured: false,
   },
   {
     id: 4,
@@ -150,27 +184,10 @@ export const projects: Project[] = [
     caseStudy: '',
     gradient: 'from-amber-400 to-yellow-600',
     onResume: false,
-  },
-  {
-    id: 5,
-    slug: 'runornope',
-    title: 'RunOrNope',
-    shot: '/works/runornope.webp',
-    category: 'Security Tooling',
-    tier: 'lab',
-    description:
-      'A Windows static analyzer that explains what an untrusted executable appears capable of — without ever running or uploading it. Fail-closed isolation core and PE/CLR analysis that cites exact imports, strings, and IL as evidence.',
-    tech: ['C#', '.NET', 'Static Analysis', 'Windows'],
-    github: 'https://github.com/InfamousMorningstar/RunOrNope',
-    demo: '',
-    caseStudy: '',
-    gradient: 'from-zinc-400 to-red-600',
-    resumeBullets: [
-      'Windows static analyzer that reports what an untrusted executable appears capable of without executing or uploading it.',
-      'PE/CLR parsing that cites exact imports, strings and IL as evidence, behind a fail-closed isolation core.',
-    ],
-    onResume: true,
+    featured: false,
   },
 ];
 
 export const resumeProjects = projects.filter((p) => p.onResume);
+export const featuredProjects = projects.filter((p) => p.featured);
+export const otherProjects = projects.filter((p) => !p.featured);

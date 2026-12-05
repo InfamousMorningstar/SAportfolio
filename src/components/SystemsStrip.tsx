@@ -63,7 +63,7 @@ export default function SystemsStrip() {
           <p className="text-lg text-muted max-w-2xl leading-relaxed">
             The infrastructure side is self-taught, so these exist to make it checkable rather than
             claimed: architecture, the reasoning behind it, the trade-offs I accepted, and the things
-            that have broken. Every figure came off a running machine.
+            that have broken. Every figure says where it came from.
           </p>
         </motion.div>
 

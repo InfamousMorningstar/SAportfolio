@@ -40,29 +40,44 @@ export default function ResumePage() {
   const flagship = caseStudies.find((c) => c.slug === 'centauri');
 
   return (
-    <div className="min-h-screen bg-white text-black print:p-0 p-8 font-sans selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-white text-black print:p-0 p-3 sm:p-8 font-sans selection:bg-black selection:text-white">
       {/* Controls — never printed */}
-      <div className="max-w-[21cm] mx-auto mb-8 flex justify-between items-center print:hidden">
+      <div className="max-w-[21cm] mx-auto mb-8 flex flex-wrap justify-between items-center gap-4 print:hidden">
         <Link
           href="/"
           className="flex items-center gap-2 text-sm font-medium text-zinc-600 hover:text-black transition-colors"
         >
           <FaArrowLeft /> Back to Portfolio
         </Link>
-        <div className="flex items-center gap-4">
-          <span className="text-xs text-zinc-400 hidden sm:inline">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span className="text-xs text-zinc-500 hidden sm:inline">
             Generated from site content
           </span>
+          <a
+            href="/resume.txt"
+            className="text-sm font-medium text-zinc-600 hover:text-black underline underline-offset-4 transition-colors"
+          >
+            Plain text
+          </a>
+          {/* public/Salman-Ahmad-Resume.pdf is printed from this page by
+              `npm run resume:pdf`. Re-run it after any change to src/content. */}
+          <a
+            href="/Salman-Ahmad-Resume.pdf"
+            download
+            className="text-sm font-medium text-zinc-600 hover:text-black underline underline-offset-4 transition-colors"
+          >
+            Download PDF
+          </a>
           <button
             onClick={() => window.print()}
             className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-full text-sm font-medium hover:bg-zinc-800 transition-colors shadow-lg"
           >
-            <FaPrint /> Download / Print PDF
+            <FaPrint aria-hidden /> Print
           </button>
         </div>
       </div>
 
-      <div className="max-w-[21cm] mx-auto bg-white shadow-2xl print:shadow-none print:w-full p-[1.6cm] relative">
+      <div className="max-w-[21cm] mx-auto bg-white shadow-2xl print:shadow-none print:w-full p-5 sm:p-[1.6cm] relative">
         {/* Header */}
         <header className="border-b-2 border-black pb-5 mb-6">
           <h1 className="text-4xl font-black uppercase tracking-tight mb-1 text-center">
@@ -94,12 +109,74 @@ export default function ResumePage() {
         {/* Summary */}
         <section className="mb-6">
           <h2 className="text-base font-black uppercase border-b border-black mb-2">Summary</h2>
-          <p className="text-sm text-zinc-700 text-justify leading-snug">{profile.summary}</p>
+          <p className="text-sm text-zinc-700 text-left sm:text-justify leading-snug">{profile.summary}</p>
         </section>
 
-        <div className="grid grid-cols-[1fr_230px] gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_230px] print:grid-cols-[1fr_230px] gap-7">
           {/* ---------------- LEFT ---------------- */}
           <main className="flex flex-col gap-5">
+            {/* Order: employment, then client and other projects, then the home
+                server. Recruiters look for the current job first; it used to land on
+                page 3 of the printed resume. */}
+            {/* Employment — derived */}
+            <section>
+              <h2 className="text-base font-black uppercase border-b border-black mb-3">
+                Employment
+              </h2>
+              {roles.map((role) => (
+                <div key={role.id} className="mb-3.5">
+                  <div className="flex justify-between items-baseline">
+                    <h3 className="font-bold text-sm">{role.title}</h3>
+                    <span className="text-[11px] font-mono text-zinc-500">{role.period}</span>
+                  </div>
+                  <div className="flex justify-between items-baseline mb-1">
+                    <span className="text-xs font-semibold text-zinc-700">{role.company}</span>
+                    <span className="text-[11px] text-zinc-500">{role.location}</span>
+                  </div>
+                  <ul className="list-disc list-outside ml-4 text-sm text-zinc-700 space-y-0.5">
+                    {role.responsibilities.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+
+            {/* Projects — derived */}
+            <section>
+              <h2 className="text-base font-black uppercase border-b border-black mb-3">
+                Selected Projects
+              </h2>
+              {resumeProjects.map((project) => (
+                <div key={project.slug} className="mb-3.5">
+                  <div className="flex justify-between items-baseline">
+                    <h3 className="font-bold text-sm">
+                      {project.title}
+                      <span className="ml-2 text-[10px] font-mono font-normal uppercase text-zinc-500">
+                        {TIER_NOTE[project.tier]}
+                      </span>
+                    </h3>
+                    <span className="text-[11px] font-mono text-zinc-500">
+                      {project.tech.slice(0, 3).join(' • ')}
+                    </span>
+                  </div>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      className="text-[11px] text-blue-600 hover:underline block mb-1"
+                    >
+                      {project.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                    </a>
+                  )}
+                  <ul className="list-disc list-outside ml-4 text-sm text-zinc-700 space-y-0.5">
+                    {(project.resumeBullets ?? [project.description]).map((b, i) => (
+                      <li key={i}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </section>
+
             {/* Flagship infrastructure — derived from the case study */}
             {flagship && (
               <section>
@@ -138,65 +215,6 @@ export default function ResumePage() {
                 </ul>
               </section>
             )}
-
-            {/* Projects — derived */}
-            <section>
-              <h2 className="text-base font-black uppercase border-b border-black mb-3">
-                Selected Projects
-              </h2>
-              {resumeProjects.map((project) => (
-                <div key={project.slug} className="mb-3.5">
-                  <div className="flex justify-between items-baseline">
-                    <h3 className="font-bold text-sm">
-                      {project.title}
-                      <span className="ml-2 text-[10px] font-mono font-normal uppercase text-zinc-500">
-                        {TIER_NOTE[project.tier]}
-                      </span>
-                    </h3>
-                    <span className="text-[11px] font-mono text-zinc-500">
-                      {project.tech.slice(0, 3).join(' • ')}
-                    </span>
-                  </div>
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      className="text-[11px] text-blue-600 hover:underline block mb-1"
-                    >
-                      {project.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                    </a>
-                  )}
-                  <ul className="list-disc list-outside ml-4 text-sm text-zinc-700 space-y-0.5">
-                    {(project.resumeBullets ?? [project.description]).map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
-
-            {/* Employment — derived */}
-            <section>
-              <h2 className="text-base font-black uppercase border-b border-black mb-3">
-                Employment
-              </h2>
-              {roles.map((role) => (
-                <div key={role.id} className="mb-3.5">
-                  <div className="flex justify-between items-baseline">
-                    <h3 className="font-bold text-sm">{role.title}</h3>
-                    <span className="text-[11px] font-mono text-zinc-500">{role.period}</span>
-                  </div>
-                  <div className="flex justify-between items-baseline mb-1">
-                    <span className="text-xs font-semibold text-zinc-700">{role.company}</span>
-                    <span className="text-[11px] text-zinc-500">{role.location}</span>
-                  </div>
-                  <ul className="list-disc list-outside ml-4 text-sm text-zinc-700 space-y-0.5">
-                    {role.responsibilities.map((r, i) => (
-                      <li key={i}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </section>
           </main>
 
           {/* ---------------- RIGHT ---------------- */}
@@ -256,7 +274,7 @@ export default function ResumePage() {
 
             <section>
               <h2 className="text-base font-black uppercase border-b border-black mb-3">
-                Certifications
+                Certifications &amp; Courses
               </h2>
               <ul className="space-y-1.5">
                 {certifications.map((cert) => (
@@ -274,7 +292,7 @@ export default function ResumePage() {
               </ul>
             </section>
 
-            <section className="print:hidden">
+            <section>
               <h2 className="text-base font-black uppercase border-b border-black mb-3">Links</h2>
               <ul className="space-y-1 text-[11px]">
                 <li>
@@ -293,7 +311,7 @@ export default function ResumePage() {
         </div>
 
         <div className="mt-8 border-t border-dashed border-zinc-300 pt-3 text-center">
-          <p className="text-[9px] text-zinc-400 font-mono">
+          <p className="text-[9px] text-zinc-500 font-mono">
             Generated from {profile.site} — architecture, decisions and incidents documented in full
             at {profile.site}/work
           </p>
@@ -309,6 +327,16 @@ export default function ResumePage() {
           body {
             print-color-adjust: exact;
             -webkit-print-color-adjust: exact;
+          }
+          /* Keep section titles with their first entry and bullets whole:
+             the printed PDF left SELECTED PROJECTS orphaned at the foot
+             of page 1 and split roles across pages. */
+          h2,
+          h3 {
+            break-after: avoid;
+          }
+          li {
+            break-inside: avoid;
           }
         }
       `}</style>

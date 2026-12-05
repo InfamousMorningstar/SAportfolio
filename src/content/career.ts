@@ -41,26 +41,28 @@ export interface Role {
  */
 export const AHMXD_SITE = 'https://ahmxdtechnologies.ca';
 
-/** ABM College and Edison College — two colleges under the same management. */
+/** ABM College and Edison College — two colleges under the same management — plus Alivio Care. */
 export const ABM_SITE = 'https://www.abmcollege.com';
 export const EDISON_SITE = 'https://edisoncollege.ca';
+export const ALIVIO_SITE = 'https://aliviocare.com';
 
 export const roles: Role[] = [
   {
     id: 'EXP-01',
-    title: 'SEO Assistant',
-    company: 'ABM & Edison College',
+    title: 'SEO & Web Developer',
+    company: 'ABM, Edison College & Alivio Care',
     companyLinks: [
       { label: 'ABM', href: ABM_SITE },
       { label: 'Edison College', href: EDISON_SITE },
+      { label: 'Alivio Care', href: ALIVIO_SITE },
     ],
     location: 'Calgary, AB',
-    period: 'Oct 2026 - Present',
-    startedAt: '2026-10',
+    period: 'Nov 2026 – Present',
+    startedAt: '2026-11',
     type: 'Full-Time',
     roleCode: 'SEO-Ops',
     description:
-      'Marketing-side work at ABM College and Edison College, two private career colleges under the same management. I joined in admissions in October 2026 and moved to SEO in November: on-page optimization, keyword research and search reporting across the college site. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
+      'SEO and web development for ABM College and Edison College, two private career colleges under the same management, and for Alivio Care, a Calgary home care agency. I joined in admissions in October 2026, moved to SEO in November, and now also build and maintain the websites: on-page optimization, keyword research, search reporting and site work across all three. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
     glance: {
       scope: 'SEO · CRM',
       tools: 'GA · Zoho',
@@ -73,7 +75,7 @@ export const roles: Role[] = [
       'Audit the site for SEO issues and broken links; support link-building and Google Business Profile updates',
       'Administer Zoho CRM — fields, layouts, workflows and data upkeep for the teams that rely on it',
       'Build automations that replace repetitive manual steps in marketing and admissions processes',
-      'Joined as an Admissions Advisor (Oct 2026), guiding prospective students from first inquiry to enrolment',
+      'Started at ABM as an Admissions Advisor (Oct – Nov 2026), guiding prospective students from first inquiry to enrolment',
     ],
     stack: ['SEO', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
   },
@@ -83,7 +85,7 @@ export const roles: Role[] = [
     company: 'AHMXD Technologies',
     companyLinks: [{ label: 'AHMXD Technologies', href: AHMXD_SITE }],
     location: 'Calgary, AB',
-    period: '2026 - Present',
+    period: 'Sep 2026 – Present',
     startedAt: '2026-09',
     type: 'Independent',
     roleCode: 'ENG-Principal',
@@ -107,7 +109,7 @@ export const roles: Role[] = [
     title: 'Assembler',
     company: 'DIRTT Environmental Solutions',
     location: 'Calgary, AB',
-    period: 'Sep 2023 - Aug 2024',
+    period: 'Sep 2023 – Aug 2024',
     startedAt: '2023-09',
     type: 'Full-Time',
     roleCode: 'ASM-Lvl1',
@@ -131,7 +133,7 @@ export const roles: Role[] = [
     title: 'Customer Service Rep',
     company: 'Circle K',
     location: 'Calgary, AB',
-    period: 'Jul 2017 - Dec 2024',
+    period: 'Jul 2017 – Dec 2024',
     startedAt: '2017-07',
     type: 'Full-Time',
     roleCode: 'CSR-Lead',
@@ -160,7 +162,7 @@ export interface Study {
   /** Longer form used on the site. */
   degree: string;
   period: string;
-  status: 'in-progress' | 'completed';
+  status: 'in-progress' | 'paused' | 'completed';
   description: string;
   focus: string;
   courses: string[];
@@ -171,13 +173,13 @@ export const education: Study[] = [
   {
     id: 'EDU-MRU',
     institution: 'Mount Royal University',
-    credential: 'BSc, Computer Information Systems',
-    degree: 'Bachelor of Science - CIS',
-    period: '2024 - Present',
-    status: 'in-progress',
+    credential: 'Bachelor of Computer Information Systems (BCIS)',
+    degree: 'Bachelor of Computer Information Systems (BCIS)',
+    period: '2024 – 2026 · paused',
+    status: 'paused',
     description:
-      'Computer Information Systems — the intersection of business systems and software engineering.',
-    focus: 'Systems administration, cloud infrastructure, DevOps',
+      'Computer Information Systems — the intersection of business systems and software engineering. Paused in 2026 to work full-time.',
+    focus: 'Software development, databases, networking and security',
     courses: [
       'Data Structures & Algorithms',
       'Database Systems',
@@ -186,14 +188,14 @@ export const education: Study[] = [
       'System Analysis',
       'Web Development',
     ],
-    stats: { gpa: '3.8', credits: 'Active', level: 'Undergrad' },
+    stats: { status: 'Paused for work', level: 'Undergrad' },
   },
   {
     id: 'EDU-SAIT',
     institution: 'SAIT',
     credential: 'Diploma, IT Software Development',
-    degree: 'IT Software Development',
-    period: '2020 - 2023',
+    degree: 'IT Software Development (Diploma)',
+    period: '2020 – 2023',
     status: 'completed',
     description:
       'Polytechnic training in full-stack development, database architecture and application deployment.',
@@ -219,8 +221,8 @@ export interface Certification {
 export const certifications: Certification[] = [
   { name: 'AWS Certified Cloud Practitioner' },
   { name: 'Linux Essentials', issuer: 'LPI', status: 'In Progress' },
-  { name: 'Docker for Beginners', issuer: 'Coursera' },
-  { name: 'CI/CD Pipelines with Jenkins', issuer: 'LinkedIn Learning' },
+  { name: 'Docker for Beginners', issuer: 'Coursera', status: 'Course' },
+  { name: 'CI/CD Pipelines with Jenkins', issuer: 'LinkedIn Learning', status: 'Course' },
   { name: 'First Aid Certification', status: '2023' },
 ];
 
@@ -235,5 +237,5 @@ export const profile = {
   github: 'github.com/InfamousMorningstar',
   linkedin: 'linkedin.com/in/salman-ahmad-6788811b6',
   summary:
-    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary, currently also handling SEO, Zoho CRM administration and workflow automation at ABM and Edison College. Software Development graduate (SAIT) completing a BSc in Computer Information Systems at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS — including the drive enclosure, which I fabricated myself — and document its architecture, trade-offs and failures rather than only its successes. Looking for a DevOps, SRE or infrastructure role.',
+    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary, currently also handling SEO, Zoho CRM administration and workflow automation at ABM and Edison College. IT Software Development diploma (SAIT, 2023), completing a Bachelor of Computer Information Systems (BCIS) at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS (including the drive enclosure, which I fabricated myself) and document its architecture, trade-offs and failures rather than only its successes. Looking for a junior software developer, junior systems administrator or technical SEO role.',
 };

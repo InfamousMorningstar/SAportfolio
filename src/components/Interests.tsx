@@ -28,7 +28,7 @@ const interests = [
         <p>
           The whole thing runs on a Lenovo ThinkCentre that somebody, somewhere, wrote off as
           e-waste. The drives don&apos;t fit in it — eight 20 TB disks live in a JBOD I fabricated
-          out of steel at my last job, wired back to the host through an LSI SAS HBA in IT mode so
+          out of steel while I worked at DIRTT, wired back to the host through an LSI SAS HBA in IT mode so
           that ZFS owns the disks directly instead of a RAID controller pretending to. Dual parity,
           about 109 TiB usable, currently 76% full. A full scrub takes just under two days and has
           never found anything it couldn&apos;t repair.
@@ -50,8 +50,8 @@ const interests = [
           I just know exactly what it costs me.
         </p>
         <p>
-          Formally: storage architecture, capacity planning, container orchestration, secure
-          networking and observability, end to end, owned by one person. Informally: a deeply
+          Formally: storage, capacity planning, Docker, secure remote access and alerting,
+          end to end, owned by one person. Informally: a deeply
           over-engineered guarantee that nobody in my family ever loses a photo.
         </p>
       </>

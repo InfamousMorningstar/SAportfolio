@@ -31,7 +31,7 @@ interface HybridEdgePostProps {
 export default function HybridEdgePost({ onBack }: HybridEdgePostProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5, ease: [0.77, 0, 0.175, 1] }}
@@ -122,7 +122,7 @@ export default function HybridEdgePost({ onBack }: HybridEdgePostProps) {
 
         {/* Header */}
         <motion.header
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.77, 0, 0.175, 1] }}
           className="mb-12"
@@ -156,8 +156,8 @@ export default function HybridEdgePost({ onBack }: HybridEdgePostProps) {
               everything described below currently runs on the single TrueNAS host. What moved it down
               the queue was measurement rather than enthusiasm: the real constraint on that machine
               turned out to be its single 2.5 GbE link, not the workloads I wanted to offload. A second
-              box would not have fixed a network bottleneck, so 10 GbE and a managed switch went ahead
-              of it. The design below still holds; it is waiting on the upgrade that actually unblocks
+              box would not have fixed a network bottleneck, so 10 GbE and a managed switch are now ahead
+              of it in the queue. The design below still holds; it is waiting on the upgrade that actually unblocks
               it.
             </p>
           </div>
@@ -176,7 +176,7 @@ export default function HybridEdgePost({ onBack }: HybridEdgePostProps) {
 
         {/* Content */}
         <motion.article
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="prose prose-invert prose-lg max-w-none"

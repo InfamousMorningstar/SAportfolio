@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { FaGithub, FaArrowRight } from 'react-icons/fa';
 import { TierBadge } from '@/components/ui/TierBadge';
-import { projects } from '@/content/projects';
+import { featuredProjects as projects } from '@/content/projects';
 import { scrollToY } from '@/lib/smoothScroll';
 
 
@@ -152,7 +152,7 @@ export default function Projects() {
           {/* Spacer to push first card visible after title fade */}
           <div className="min-w-[50vw] md:min-w-[30vw] flex flex-col justify-center">
              <div className="text-2xl text-muted max-w-sm font-light">
-                Engineering digital experiences with a focus on <span className="text-foreground">performance</span>, <span className="text-foreground">accessibility</span>, and <span className="text-foreground">motion</span>.
+                Client work first, then my own practice. Each card&apos;s badge says how the work was done: <span className="text-foreground">client</span>, <span className="text-foreground">production</span> or <span className="text-foreground">lab</span>.
              </div>
           </div>
 
@@ -181,8 +181,7 @@ export default function Projects() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src={project.shot}
-                            alt=""
-                            aria-hidden
+                            alt={`Screenshot of ${project.title}`}
                             loading="lazy"
                             decoding="async"
                             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"

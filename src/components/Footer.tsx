@@ -106,7 +106,7 @@ export default function Footer() {
           
           {/* Mobile Clock - Below "Say Hello" */}
           <div className="block md:hidden mb-12">
-              <p className="text-4xl font-mono text-foreground/20 font-light tracking-tighter tabular-nums mb-2">
+              <p className="text-4xl font-mono text-foreground/50 font-light tracking-tighter tabular-nums mb-2">
                 {time}
               </p>
               <div className="flex flex-col items-center space-y-1 text-muted text-xs font-mono uppercase">
@@ -117,7 +117,7 @@ export default function Footer() {
                     </span>
                   )}
                   <span className="text-text-soft">51.0447 N, 114.0719 W </span>
-                  <span>Calgary, CA. Earth</span>
+                  <span>Calgary, AB, Canada</span>
               </div>
           </div>
         </motion.div>
@@ -136,16 +136,16 @@ export default function Footer() {
               </div>
               
               <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground/90">
-                Let's simplify <br />
+                Hiring, or have <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent2/80">
-                  the complex.
+                  a question?
                 </span>
               </h2>
             </div>
             
             <div className="flex flex-col space-y-4">
               <p className="text-muted max-w-md text-sm md:text-base">
-                Specializing in cloud infrastructure, responsive design, and building the digital future one commit at a time.
+                Email is the quickest way to reach me, whether it&apos;s about a role, a project or something on this site.
               </p>
               
               {/* Email Interaction */}
@@ -189,7 +189,7 @@ export default function Footer() {
             
             {/* Clock & Location - Desktop Only */}
             <div className="hidden md:block w-full text-right">
-              <p className="text-4xl font-mono text-foreground/20 font-light tracking-tighter tabular-nums mb-1">
+              <p className="text-4xl font-mono text-foreground/50 font-light tracking-tighter tabular-nums mb-1">
                 {time}
               </p>
               
@@ -205,7 +205,7 @@ export default function Footer() {
                     </>
                   )}
                   <span className="text-text-soft">51.0447 N, 114.0719 W </span>
-                  <span>Calgary, CA. Earth</span>
+                  <span>Calgary, AB, Canada</span>
                </div>
             </div>
 
@@ -248,7 +248,7 @@ export default function Footer() {
                </div>
             </div>
             <div className="flex space-x-6">
-               <button onClick={() => setShowLegal(!showLegal)} className="hover:text-foreground cursor-pointer transition-colors outline-none">
+               <button onClick={() => setShowLegal(!showLegal)} aria-expanded={showLegal} className="hover:text-foreground cursor-pointer transition-colors outline-none">
                  Legal & Terms
                </button>
                <Link href="/sitemap.xml" className="hover:text-foreground cursor-pointer transition-colors">Sitemap</Link>

@@ -3,12 +3,19 @@ import Link from 'next/link';
 
 import { incidents } from '@/content/incidents';
 import { caseStudies } from '@/content/case-studies';
+import { SITE_URL, sharedOpenGraph, sharedTwitter } from '@/app/shared-metadata';
+
+const title = 'Incident Log — Salman Ahmad';
+const description =
+  'Things that have broken in systems I operate: what the symptom was, how it was diagnosed, the wrong turns along the way, and what changed afterwards.';
+const url = `${SITE_URL}/incidents/`;
 
 export const metadata: Metadata = {
-  title: 'Incident Log — Salman Ahmad',
-  description:
-    'Things that have broken in systems I operate: what the symptom was, how it was diagnosed, the wrong turns along the way, and what changed afterwards.',
-  alternates: { canonical: 'https://portfolio.ahmxd.net/incidents/' },
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { ...sharedOpenGraph, type: 'website', url, title, description },
+  twitter: { ...sharedTwitter, title, description },
 };
 
 /*
@@ -19,8 +26,8 @@ export const metadata: Metadata = {
  */
 
 const SEVERITY_STYLE: Record<string, string> = {
-  sev1: 'text-red-400 border-red-400/30 bg-red-400/10',
-  sev2: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
+  sev1: 'text-red-700 dark:text-red-400 border-red-400/30 bg-red-400/10',
+  sev2: 'text-amber-700 dark:text-amber-400 border-amber-400/30 bg-amber-400/10',
   sev3: 'text-muted border-border-subtle bg-surface-strong',
 };
 
@@ -37,7 +44,7 @@ export default function IncidentsPage() {
     caseStudies.find((c) => c.slug === slug)?.title ?? slug;
 
   return (
-    <div className="min-h-screen">
+    <main className="min-h-screen">
       <div className="max-w-4xl mx-auto px-6 py-24">
         <Link
           href="/"
@@ -110,6 +117,6 @@ export default function IncidentsPage() {
           ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

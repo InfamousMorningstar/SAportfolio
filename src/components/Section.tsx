@@ -22,7 +22,7 @@ export default function Section({ children, className = '', id }: SectionProps) 
 
   return (
     <section ref={ref} id={id} className={`relative ${className}`}>
-      <motion.div style={{ scale, opacity, y }} className="w-full">
+      <motion.div style={{ scale, opacity, y }} data-scroll-fx className="w-full">
         {children}
       </motion.div>
     </section>

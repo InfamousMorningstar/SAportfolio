@@ -11,13 +11,13 @@ import { ParticleNetworkBackground } from '@/components/ui/ParticleNetworkBackgr
  */
 
 const STATUS_STYLES: Record<string, string> = {
-  retired: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
+  retired: 'text-amber-700 dark:text-amber-400 border-amber-400/30 bg-amber-400/10',
   planned: 'text-secondary border-secondary/30 bg-secondary/10',
 };
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen relative overflow-hidden">
+    <main className="min-h-screen relative overflow-hidden">
       <div className="fixed inset-0 z-0">
         <ParticleNetworkBackground />
       </div>
@@ -48,7 +48,7 @@ export default function BlogPage() {
               <Link href={`/blog/${post.slug}`} className="block">
                 <div className="border-l-4 border-accent/50 hover:border-accent transition-all duration-300 p-6 hover:translate-x-2">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <span className="font-mono text-sm text-accent/70 bg-accent/10 px-3 py-1 rounded">
+                    <span className="font-mono text-sm text-accent bg-accent/10 px-3 py-1 rounded">
                       [{post.published}]
                     </span>
                     <span className="font-mono text-xs text-muted flex items-center gap-1">
@@ -81,7 +81,7 @@ export default function BlogPage() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-xs px-3 py-1 bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 rounded"
+                        className="font-mono text-xs px-3 py-1 bg-cyan-400/10 text-cyan-800 dark:text-cyan-400 border border-cyan-400/20 rounded"
                       >
                         {tag}
                       </span>
@@ -98,6 +98,6 @@ export default function BlogPage() {
           ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

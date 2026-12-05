@@ -216,7 +216,7 @@ export const cdnCaptain: CaseStudy = {
   architecture: {
     diagram: {
       caption:
-        'CDN_Captain answer path. A model is only reached when local retrieval already found something, and nothing is sent until two checks pass.',
+        'CDN_Captain answer path. A model is only reached when local retrieval already found something, and nothing is sent unless the citations check out. The grounding check runs too, but fails open if its provider is down.',
       rows: [
         ['discord'],
         ['bot'],
@@ -271,7 +271,7 @@ export const cdnCaptain: CaseStudy = {
       chose: 'Programmatic citation checking plus an independent grounding verifier',
       alternatives: ['Trust the model to cite honestly', 'Prompt-only instructions to stay grounded', 'Human review of every answer'],
       reasoning:
-        'A prompt asking for citations is a request. Nothing enforces it, and the failure mode is silent — a fabricated citation looks exactly like a real one. Checking the returned citations against the actually-retrieved facts converts a request into a guarantee, and the second grounding call catches claims that cite real sources but do not follow from them.',
+        'A prompt asking for citations is a request. Nothing enforces it, and the failure mode is silent — a fabricated citation looks exactly like a real one. Checking the returned citations against the actually-retrieved facts turns that request into a rule the code enforces, and the second grounding call catches claims that cite real sources but do not follow from them. That second call fails open during a provider outage; the citation check never does.',
       tradeoff:
         'Two calls per answer instead of one, so verified answers cost roughly double. Given the retrieval gate means the bot answers rarely, doubling the cost of a rare event was an easy trade.',
     },
@@ -296,7 +296,7 @@ export const cdnCaptain: CaseStudy = {
     {
       boundary: 'Output',
       control:
-        'Nothing is posted that fails citation verification or the grounding check. The failure path is silence plus a log entry, not a best-effort answer.',
+        'Nothing is posted that fails citation verification. An answer the grounding check rejects is also suppressed, but if that check cannot run (provider outage) the answer ships, by design. The failure path is silence plus a log entry, not a best-effort answer.',
     },
     {
       boundary: 'Hosting',

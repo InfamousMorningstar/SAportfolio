@@ -79,7 +79,7 @@ export const skillDomains: SkillDomain[] = [
     id: 'networking',
     label: 'Networking',
     blurb:
-      'Overlay networking and secure remote access, at household scale. Not enterprise routing — see the note below.',
+      'Overlay networking and secure remote access, at household scale. Not enterprise routing: no VLANs, and the router belongs to the ISP.',
     skills: [
       {
         name: 'Tailscale / WireGuard',
@@ -137,7 +137,7 @@ export const skillDomains: SkillDomain[] = [
       {
         name: 'Supabase',
         tier: 'client',
-        evidence: { label: 'Inter-Freight, Nitor', href: '/#projects' },
+        evidence: { label: 'Nitor source (RLS)', href: 'https://github.com/InfamousMorningstar/Nitor' },
         note: 'Auth and row-level security.',
       },
       {
@@ -152,7 +152,7 @@ export const skillDomains: SkillDomain[] = [
       {
         name: 'C# / .NET',
         tier: 'lab',
-        evidence: { label: 'RunOrNope', href: '/#projects' },
+        evidence: { label: 'VOIDLENS source', href: 'https://github.com/InfamousMorningstar/VOIDLENS' },
       },
     ],
   },
@@ -168,10 +168,10 @@ export const skillDomains: SkillDomain[] = [
         note: 'Correlating ZFS state with kernel logs to isolate a failing controller rather than replacing healthy disks.',
       },
       {
-        name: 'Monitoring & alerting',
+        name: 'Email alerting',
         tier: 'infrastructure',
         evidence: { label: 'Trust boundaries', href: '/work/centauri#security' },
-        note: 'Platform email alerting that has caught real faults. Not a metrics stack — there is no Prometheus here.',
+        note: 'Platform email alerts that have caught real faults. No metrics stack yet: there is no Prometheus here.',
       },
       {
         name: 'Backup & recovery',

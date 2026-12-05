@@ -35,6 +35,16 @@ export interface PostMeta {
 
 export const posts: PostMeta[] = [
   {
+    slug: 'project-arcturus',
+    title: "Project ARCTURUS: A War Room, a 58 TB Move, and an AI That Won't Take Orders From Torrent Names",
+    excerpt:
+      'Centauri, rebuilt with more storage, became ARCTURUS. A 58 TB migration with about eleven minutes of downtime to finally get hardlinks working, a live ops dashboard that streams the server every two seconds, and AEGIS: an AI watch officer that writes me a SITREP every fifteen minutes and is, by design, not allowed to touch anything yet.',
+    published: '2026-12-04',
+    readTime: '16 min read',
+    tags: ['TrueNAS', 'ZFS', 'Docker', 'Python', 'SSE', 'LLM Agents', 'Claude', 'Homelab'],
+    status: 'current',
+  },
+  {
     slug: 'cdn-captain-bot',
     title: 'CDN_Captain: Teaching a Discord Bot to Shut Up',
     excerpt:
@@ -70,12 +80,12 @@ export const posts: PostMeta[] = [
     slug: 'hybrid-edge-storage',
     title: 'My Next Big Upgrade: Hybrid Edge + Storage Setup',
     excerpt:
-      'A design for handing the messy work to a ZimaBoard edge node and leaving TrueNAS to do storage. Still on the roadmap: measurement moved a network upgrade ahead of it, because the constraint turned out to be the 2.5 GbE link rather than the workloads.',
+      'A design for handing the messy work to a ZimaBoard edge node and leaving TrueNAS to do storage. Superseded: the ARCTURUS rebuild and a planned move to a 12-bay chassis replaced this plan before it was built. Kept as a record of the thinking.',
     published: '2025-09-25',
     readTime: '6 min read',
     tags: ['ZimaBoard', 'Edge Computing', 'Network Architecture', 'Homelab'],
-    status: 'planned',
-    statusLabel: 'Planned',
+    status: 'retired',
+    statusLabel: 'Superseded',
   },
 ];
 

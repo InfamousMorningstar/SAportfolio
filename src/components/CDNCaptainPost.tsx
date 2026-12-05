@@ -30,7 +30,7 @@ interface CDNCaptainPostProps {
 export default function CDNCaptainPost({ onBack }: CDNCaptainPostProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5, ease: [0.77, 0, 0.175, 1] }}
@@ -103,7 +103,7 @@ export default function CDNCaptainPost({ onBack }: CDNCaptainPostProps) {
 
         {/* Header */}
         <motion.header
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.77, 0, 0.175, 1] }}
           className="mb-12"
@@ -138,7 +138,7 @@ export default function CDNCaptainPost({ onBack }: CDNCaptainPostProps) {
 
         {/* Content */}
         <motion.article
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           className="prose prose-invert prose-lg max-w-none"

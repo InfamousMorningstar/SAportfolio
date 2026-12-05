@@ -153,6 +153,22 @@ export default function Navbar() {
     };
   }, []);
 
+  // The full-screen menu behaves like a modal: Escape closes it, and focus
+  // goes back to the button that opened it instead of being dropped.
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const trigger = menuButtonRef.current;
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      trigger?.focus();
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <>
       {/* ---------------- BRAND MARK (Top Left) ---------------- */}
@@ -243,6 +259,7 @@ export default function Navbar() {
                     {/* Theme Toggle */}
                     <button 
                         onClick={toggleTheme}
+                        aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
                         className="w-8 h-8 rounded-full bg-foreground/5 flex items-center justify-center hover:bg-foreground/10 hover:text-accent transition-colors border border-foreground/5 text-foreground"
                     >
                         {theme === 'dark' ? <Moon size={14} /> : <Sun size={14} />}
@@ -297,7 +314,10 @@ export default function Navbar() {
 
           {/* Menu Trigger */}
           <button 
+            ref={menuButtonRef}
             onClick={() => setIsMobileMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={isMobileMenuOpen}
             className="relative z-50 pointer-events-auto bg-background/50 backdrop-blur-md p-2 rounded-full border border-border-subtle text-foreground active:scale-95 transition-transform shadow-sm"
           >
              <Menu size={20} />
@@ -308,6 +328,9 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div 
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
             className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-3xl flex flex-col items-center justify-center"
             initial={{ opacity: 0, clipPath: "circle(0% at 100% 0%)" }}
             animate={{ opacity: 1, clipPath: "circle(150% at 100% 0%)" }}
@@ -320,6 +343,7 @@ export default function Navbar() {
              {/* Theme Toggle (Mobile) */}
              <button 
                 onClick={toggleTheme}
+                aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
                 className="absolute top-6 left-6 p-4 rounded-full bg-foreground/5 hover:bg-foreground/10 text-foreground transition-colors border border-foreground/10"
              >
                 {theme === 'dark' ? <Moon size={24} /> : <Sun size={24} />}
@@ -328,6 +352,8 @@ export default function Navbar() {
              {/* Close Button */}
              <button 
                 onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Close menu"
+                autoFocus
                 className="absolute top-6 right-6 p-4 rounded-full bg-foreground/5 hover:bg-foreground/10 text-foreground transition-colors border border-foreground/10"
              >
                 <X size={24} />

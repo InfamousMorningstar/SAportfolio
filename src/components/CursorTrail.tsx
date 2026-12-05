@@ -45,12 +45,18 @@ export default function CursorTrail() {
     };
   }, [cursorX, cursorY]);
 
-  // Hide on mobile/tablet
-  if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-    return null;
-  }
+  // Decided after mount, never during render. The server cannot know the
+  // viewport, so reading window.innerWidth here made the server HTML (trail
+  // present) disagree with the first client render on screens under 1024px:
+  // React hydration error #418 on every phone visit, and a full client
+  // re-render of the page to recover from it.
+  const [isWide, setIsWide] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIsWide(window.innerWidth >= 1024);
+  }, []);
 
-  if (prefersReducedMotion) {
+  if (!isWide || prefersReducedMotion) {
     return null;
   }
 

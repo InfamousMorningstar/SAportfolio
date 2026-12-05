@@ -21,8 +21,8 @@ import { ArchDiagram } from '@/components/ui/ArchDiagram';
  */
 
 const SEVERITY_STYLE: Record<string, string> = {
-  sev1: 'text-red-400 border-red-400/30 bg-red-400/10',
-  sev2: 'text-amber-400 border-amber-400/30 bg-amber-400/10',
+  sev1: 'text-red-700 dark:text-red-400 border-red-400/30 bg-red-400/10',
+  sev2: 'text-amber-700 dark:text-amber-400 border-amber-400/30 bg-amber-400/10',
   sev3: 'text-muted border-border-subtle bg-surface-strong',
 };
 
@@ -50,7 +50,7 @@ function IncidentRecord({ incident }: { incident: Incident }) {
   return (
     <article className="border border-border-subtle rounded-xl overflow-hidden bg-surface-card/30">
       <header className="flex flex-wrap items-center gap-3 p-5 border-b border-border-subtle bg-surface-strong/50">
-        <span className="font-mono text-sm font-bold text-foreground">{incident.id}</span>
+        <h3 className="font-mono text-sm font-bold text-foreground">{incident.id}</h3>
         <span
           className={`font-mono text-xs px-2 py-0.5 rounded border uppercase ${
             SEVERITY_STYLE[incident.severity]
@@ -86,15 +86,15 @@ function IncidentRecord({ incident }: { incident: Incident }) {
                 <li key={i} className="flex gap-3">
                   <span
                     className={`font-mono text-xs shrink-0 pt-0.5 ${
-                      isWrongTurn ? 'text-amber-400' : 'text-accent'
+                      isWrongTurn ? 'text-amber-700 dark:text-amber-400' : 'text-accent'
                     }`}
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className={isWrongTurn ? 'text-amber-200/70' : 'text-text-soft'}>
+                  <span className={isWrongTurn ? 'text-amber-800 dark:text-amber-200/70' : 'text-text-soft'}>
                     {isWrongTurn ? step.replace('WRONG TURN:', '').trim() : step}
                     {isWrongTurn && (
-                      <span className="ml-2 font-mono text-[10px] text-amber-400 uppercase">
+                      <span className="ml-2 font-mono text-[10px] text-amber-700 dark:text-amber-400 uppercase">
                         wrong turn
                       </span>
                     )}

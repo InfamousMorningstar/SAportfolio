@@ -80,7 +80,9 @@ export default function Experience() {
             {experiences.map((exp) => (
               <button
                 key={exp.id}
+                type="button"
                 onClick={() => setSelectedId(exp.id)}
+                aria-pressed={selectedId === exp.id}
                 className={`relative group w-full text-left p-6 transition-all duration-300 border-l-2 ${
                   selectedId === exp.id 
                     ? 'bg-surface-strong border-accent' 
@@ -96,8 +98,19 @@ export default function Experience() {
                   />
                 )}
 
-                <div className="relative z-10">
-                  <div className="flex justify-between items-start mb-2">
+                {/* DOM order is company, title, then dates, so anything that reads the
+                    page as text (ATS parsers, screen readers, search snippets, AI
+                    summaries) attaches each date to its own role. With the dates first,
+                    flattened text put every date after the previous job's title.
+                    `order-first` keeps the date badge on top visually. */}
+                <div className="relative z-10 flex flex-col">
+                  <h3 className={`text-xl font-bold mb-1 transition-colors ${
+                    selectedId === exp.id ? 'text-foreground' : 'text-muted group-hover:text-foreground'
+                  }`}>
+                    {exp.company}
+                  </h3>
+                  <p className="text-sm text-muted font-mono">{exp.title}</p>
+                  <div className="order-first flex justify-between items-start mb-2">
                     <span className={`font-mono text-xs px-2 py-1 rounded border ${
                        selectedId === exp.id 
                        ? 'text-accent border-accent/30 bg-accent/10' 
@@ -105,14 +118,8 @@ export default function Experience() {
                     }`}>
                       {exp.period}
                     </span>
-                    <FaTerminal className={`text-xs ${selectedId === exp.id ? 'text-accent' : 'text-muted'}`} />
+                    <FaTerminal aria-hidden className={`text-xs ${selectedId === exp.id ? 'text-accent' : 'text-muted'}`} />
                   </div>
-                  <h3 className={`text-xl font-bold mb-1 transition-colors ${
-                    selectedId === exp.id ? 'text-foreground' : 'text-muted group-hover:text-foreground'
-                  }`}>
-                    {exp.company}
-                  </h3>
-                  <p className="text-sm text-muted font-mono">{exp.title}</p>
                 </div>
               </button>
             ))}
@@ -151,11 +158,19 @@ export default function Experience() {
                         </div>
                       </div>
                       <div className="flex flex-col items-end gap-1">
+                         <span className="font-mono text-sm text-foreground">{selectedExp.period}</span>
                          <span className="font-mono text-sm text-muted">{selectedExp.location}</span>
-                         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-500 text-xs font-bold border border-green-500/20">
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                            {selectedExp.type.toUpperCase()}
-                         </span>
+                         {/* Only a current role gets the live, pulsing badge. */}
+                         {selectedExp.period.endsWith('Present') ? (
+                           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 text-green-500 text-xs font-bold border border-green-500/20">
+                              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" aria-hidden />
+                              {selectedExp.type.toUpperCase()}
+                           </span>
+                         ) : (
+                           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-strong text-muted text-xs font-bold border border-border-subtle">
+                              {selectedExp.type.toUpperCase()} · ENDED
+                           </span>
+                         )}
                       </div>
                     </div>
 

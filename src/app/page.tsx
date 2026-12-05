@@ -17,12 +17,20 @@ import LoadingScreen from '@/components/LoadingScreen';
 export default function HomePage() {
   return (
     <div className="min-h-screen text-foreground relative">
+      {/* First tab stop: jumps past the brand mark and the seven-link
+          navigation island. z-[110] keeps it above the loader (z-[100]). */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-background focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-accent"
+      >
+        Skip to content
+      </a>
       <LoadingScreen />
       <CursorTrail />
       <ParticleNetworkBackground />
       <Navbar />
 
-      <main className="flex flex-col gap-0">
+      <main id="main" tabIndex={-1} className="flex flex-col gap-0 focus:outline-none">
         <Hero />
 
         {/* Deliberately ahead of About: under an infrastructure-focused
