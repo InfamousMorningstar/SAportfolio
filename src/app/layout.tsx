@@ -1,30 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
 import ScrollProgressBar from '../components/ScrollProgressBar'; // Only one import needed
-// CLS TIP: next/font/google uses font-display: swap by default, preventing FOIT/FOUC.
-// If you add custom @font-face, always use font-display: swap.
+// Fonts are self-hosted in ./fonts.ts with font-display: swap.
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 import { sharedOpenGraph, sharedTwitter } from './shared-metadata';
-import { spaceGrotesk } from './fonts';
+import { inter, jetbrainsMono, spaceGrotesk } from './fonts';
 import Script from 'next/script';
 import { ThemeProvider } from '../components/ThemeProvider';
 import { roles, education } from '@/content/career';
 import SmoothScroll from '../components/SmoothScroll';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  weight: ['300', '400', '500', '600', '700'],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-jetbrains',
-  weight: ['400', '500', '600'],
-});
 
 
 export const metadata: Metadata = {
