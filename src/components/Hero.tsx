@@ -45,14 +45,14 @@ export default function Hero() {
             </h2>
             <p className="text-muted text-base md:text-xl leading-relaxed mb-3 md:mb-4">
                 I build websites and web apps for clients, run a self-hosted Linux server and write
-                up what breaks, and do SEO and web development for ABM College, Edison College and Alivio Care. IT Software Development
+                up what breaks, and do SEO, GEO and web development for ABM College, Edison College and Alivio Care. IT Software Development
                 diploma from SAIT; Bachelor of Computer Information Systems at Mount Royal University,
                 paused for work.
             </p>
             {/* The day-job skills, kept as an aside so they widen the picture
                 without diluting the headline above. */}
             <p className="font-mono text-[11px] md:text-xs tracking-wide text-muted-soft mb-6 md:mb-8">
-                <span className="text-accent">{'//'}</span> also: technical SEO &middot; Zoho CRM administration &middot; workflow automation
+                <span className="text-accent">{'//'}</span> also: technical SEO &middot; GEO / AI search &middot; Zoho CRM administration &middot; workflow automation
             </p>
             
             <div className="flex justify-end mb-6 md:mb-8">

@@ -214,6 +214,12 @@ export const skillDomains: SkillDomain[] = [
         note: 'On-page optimization — titles, meta descriptions, headings, URLs, alt text — plus keyword and competitor research, site audits and Google Business Profile.',
       },
       {
+        name: 'GEO / AI search optimization',
+        tier: 'professional',
+        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        note: 'Making sites easy for LLM-based search to read and cite — semantic markup, structured data and clear, well-organised content.',
+      },
+      {
         name: 'Google Analytics & Search Console',
         tier: 'professional',
         evidence: { label: 'ABM & Edison College', href: '/#experience' },

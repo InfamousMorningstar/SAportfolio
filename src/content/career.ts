@@ -49,7 +49,7 @@ export const ALIVIO_SITE = 'https://aliviocare.com';
 export const roles: Role[] = [
   {
     id: 'EXP-01',
-    title: 'SEO & Web Developer',
+    title: 'SEO, GEO & Web Developer',
     company: 'ABM, Edison College & Alivio Care',
     companyLinks: [
       { label: 'ABM', href: ABM_SITE },
@@ -60,24 +60,25 @@ export const roles: Role[] = [
     period: 'Nov 2026 – Present',
     startedAt: '2026-11',
     type: 'Full-Time',
-    roleCode: 'SEO-Ops',
+    roleCode: 'SEO-GEO',
     description:
-      'SEO and web development for ABM College and Edison College, two private career colleges under the same management, and for Alivio Care, a Calgary home care agency. I joined in admissions in October 2026, moved to SEO in November, and now also build and maintain the websites: on-page optimization, keyword research, search reporting and site work across all three. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
+      'SEO, GEO and web development for ABM College and Edison College, two private career colleges under the same management, and for Alivio Care, a Calgary home care agency. I joined in admissions in October 2026, moved to SEO in November, and now also build and maintain the websites: on-page optimization, keyword research, search reporting and site work across all three. I also work on GEO (generative engine optimization): keeping the sites clean and well-structured so AI search tools and LLMs can read, understand and cite them accurately. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
     glance: {
-      scope: 'SEO · CRM',
+      scope: 'SEO · GEO · CRM',
       tools: 'GA · Zoho',
       overlap: 'Held with AHMXD',
     },
     responsibilities: [
       'Optimize site content for search — page titles, meta descriptions, headings, URLs and image alt text',
       'Run keyword and competitor research to shape website content and blog topics',
+      'Optimize the sites for AI search (GEO) — clean semantic markup, structured data and clear, citable content so LLM-based search tools pick them up accurately',
       'Track rankings and traffic in Google Analytics and Search Console, and report on SEO performance',
       'Audit the site for SEO issues and broken links; support link-building and Google Business Profile updates',
       'Administer Zoho CRM — fields, layouts, workflows and data upkeep for the teams that rely on it',
       'Build automations that replace repetitive manual steps in marketing and admissions processes',
       'Started at ABM as an Admissions Advisor (Oct – Nov 2026), guiding prospective students from first inquiry to enrolment',
     ],
-    stack: ['SEO', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
+    stack: ['SEO', 'GEO / AI Search', 'Structured Data', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
   },
   {
     id: 'EXP-02',
@@ -130,6 +131,29 @@ export const roles: Role[] = [
   },
   {
     id: 'EXP-04',
+    title: 'IT Analyst',
+    company: 'Suncor Energy',
+    location: 'Fort McMurray, AB',
+    period: 'Mar 2023 – Aug 2023',
+    startedAt: '2023-03',
+    type: 'Contract',
+    roleCode: 'IT-Analyst',
+    description:
+      'A six-month IT analyst contract on site at Suncor in Fort McMurray. General IT support for site staff, plus ownership of the loaner laptop pool: tracking which devices were issued to whom, getting them back, and keeping them ready for the next person.',
+    glance: {
+      duration: '6 months',
+      scope: 'IT support · Assets',
+      type: 'Contract',
+    },
+    responsibilities: [
+      'Provided day-to-day IT support to site employees: troubleshooting hardware, software and account issues',
+      'Tracked the loaner laptop pool, recording each device issued to an employee and following up on returns',
+      'Prepared returned loaners for reissue so devices were ready when the next request came in',
+    ],
+    stack: ['IT Support', 'Asset Tracking', 'Hardware', 'Windows'],
+  },
+  {
+    id: 'EXP-05',
     title: 'Customer Service Rep',
     company: 'Circle K',
     location: 'Calgary, AB',
@@ -237,5 +261,5 @@ export const profile = {
   github: 'github.com/InfamousMorningstar',
   linkedin: 'linkedin.com/in/salman-ahmad-6788811b6',
   summary:
-    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary, currently also handling SEO, Zoho CRM administration and workflow automation at ABM and Edison College. IT Software Development diploma (SAIT, 2023), completing a Bachelor of Computer Information Systems (BCIS) at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS (including the drive enclosure, which I fabricated myself) and document its architecture, trade-offs and failures rather than only its successes. Looking for a junior software developer, junior systems administrator or technical SEO role.',
+    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary, currently also handling SEO, GEO (AI search optimization), Zoho CRM administration and workflow automation at ABM and Edison College. IT Software Development diploma (SAIT, 2023), completing a Bachelor of Computer Information Systems (BCIS) at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS (including the drive enclosure, which I fabricated myself) and document its architecture, trade-offs and failures rather than only its successes. Looking for a junior software developer, junior systems administrator or technical SEO/GEO role.',
 };

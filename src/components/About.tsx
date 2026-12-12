@@ -44,7 +44,7 @@ export default function About() {
                   I am the founder and principal engineer of <a href={AHMXD_SITE} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:text-accent2 transition-colors">AHMXD Technologies</a>, an independent web and IT practice in Calgary, and a <span className="text-accent font-medium">IT Software Development graduate from the Southern Alberta Institute of Technology (SAIT)</span>, currently completing a <span className="text-accent2 font-medium">Bachelor of Computer Information Systems</span> at Mount Royal University.
                 </p>
                 <p>
-                  My work spans <span className="text-accent font-medium">full-stack development</span>, <span className="text-accent2 font-medium">self-hosted infrastructure</span>, and the operations that keep both running. By day I&apos;m on the marketing side at <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM</a> and <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> &mdash; <span className="text-accent font-medium">SEO</span>, <span className="text-accent2 font-medium">Zoho CRM administration</span>, and automating the repetitive parts of the team&apos;s workflow. Before that I spent 7+ years in customer service at Circle K, which taught me to explain systems to the people who depend on them, and 11 months as an assembler at DIRTT.
+                  My work spans <span className="text-accent font-medium">full-stack development</span>, <span className="text-accent2 font-medium">self-hosted infrastructure</span>, and the operations that keep both running. By day I&apos;m on the marketing side at <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM</a> and <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> &mdash; <span className="text-accent font-medium">SEO</span>, <span className="text-accent font-medium">GEO</span> for AI search, <span className="text-accent2 font-medium">Zoho CRM administration</span>, and automating the repetitive parts of the team&apos;s workflow. Before that I spent 7+ years in customer service at Circle K, which taught me to explain systems to the people who depend on them, a six-month IT analyst contract at Suncor Energy in Fort McMurray, and 11 months as an assembler at DIRTT.
                 </p>
              </div>
           </motion.div>
@@ -139,6 +139,7 @@ export default function About() {
                    'Incident response',
                    'Backup & recovery',
                    'SEO',
+                   'GEO / AI search',
                    'Zoho CRM',
                    'Automation',
                 ].map((capability) => (
