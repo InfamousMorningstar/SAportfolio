@@ -211,7 +211,7 @@ export const skillDomains: SkillDomain[] = [
         name: 'SEO',
         tier: 'professional',
         evidence: { label: 'ABM & Edison College', href: '/#experience' },
-        note: 'On-page optimization — titles, meta descriptions, headings, URLs, alt text — plus keyword and competitor research, site audits and Google Business Profile.',
+        note: 'On-page optimization — titles, meta descriptions, headings, URLs, alt text — and off-page work: backlink building and Google Business Profile. Plus keyword and competitor research and site audits.',
       },
       {
         name: 'GEO / AI search optimization',

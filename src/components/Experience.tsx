@@ -35,6 +35,81 @@ function linkCompany(company: string, links: Role['companyLinks']) {
 // COMPONENTS
 // ----------------------------------------------------------------------
 
+/** "SEO · GEO · CRM" -> ["SEO", "GEO", "CRM"]; a plain phrase stays whole. */
+const splitValue = (value: string) => value.split(/\s*·\s*/).filter(Boolean);
+const labelFor = (key: string) => {
+  const s = key.replace(/_/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+/**
+ * The role's quick facts and toolset as one instrument-style readout.
+ *
+ * Glance values are short phrases, not numbers, so they read as label/value
+ * rows rather than oversized stat tiles (which wrapped "Held with AHMXD" onto
+ * two lines). The one piece of motion is the slow edge light, which the global
+ * reduced-motion rule stops.
+ */
+function RoleReadout({ role }: { role: Role }) {
+  const current = role.period.endsWith('Present');
+  return (
+    <div className="readout-edge rounded-2xl p-px self-start md:sticky md:top-28">
+      <div className="rounded-[calc(1rem-1px)] bg-surface-card/90 backdrop-blur-xl overflow-hidden">
+        {/* Signal line: the role code from the HUD vocabulary, plus status. */}
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-border-subtle bg-surface-strong/50">
+          <span className="inline-flex items-center gap-2 font-mono text-xs text-foreground">
+            <span
+              aria-hidden
+              className={`h-1.5 w-1.5 rounded-full ${current ? 'bg-accent2 shadow-[0_0_8px_rgb(var(--accent2))]' : 'bg-muted'}`}
+            />
+            {role.roleCode}
+          </span>
+          <span className="font-mono text-[11px] text-muted">{current ? 'Active' : 'Archived'}</span>
+        </div>
+
+        <h4 className="sr-only">At a glance</h4>
+        <dl className="divide-y divide-border-subtle">
+          {Object.entries(role.glance).map(([key, value], i) => (
+            <motion.div
+              key={key}
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.12 + i * 0.06, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-[4.25rem_1fr] sm:grid-cols-[5.5rem_1fr] items-baseline gap-3 sm:gap-4 px-5 py-3.5"
+            >
+              <dt className="text-xs text-muted">{labelFor(key)}</dt>
+              <dd className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[15px] font-semibold text-foreground leading-snug">
+                {/* The slash trails its item so a wrapped line never starts with one. */}
+                {splitValue(value).map((part, j, parts) => (
+                  <span key={part} className="inline-flex items-baseline gap-2 whitespace-nowrap">
+                    {part}
+                    {j < parts.length - 1 && <span aria-hidden className="text-accent/60 font-normal">/</span>}
+                  </span>
+                ))}
+              </dd>
+            </motion.div>
+          ))}
+        </dl>
+
+        <div className="border-t border-border-subtle px-5 pt-4 pb-5">
+          <h4 className="text-xs text-muted mb-3">Tools &amp; methods</h4>
+          <ul className="flex flex-wrap gap-2">
+            {role.stack.map((tech) => (
+              <li
+                key={tech}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-strong/60 px-3 py-1 text-xs font-medium text-text-soft transition-colors hover:border-accent/50 hover:text-foreground"
+              >
+                <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Experience() {
   const [selectedId, setSelectedId] = useState(experiences[0].id);
   const containerRef = useRef(null);
@@ -42,7 +117,7 @@ export default function Experience() {
   const selectedExp = experiences.find(e => e.id === selectedId) || experiences[0];
 
   return (
-    <section id="experience" ref={containerRef} className="py-32 relative overflow-hidden transition-colors duration-500">
+    <section id="experience" ref={containerRef} className="py-32 relative overflow-clip transition-colors duration-500">
       {/* Background Decor */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
         <div className="absolute top-[10%] left-[5%] text-9xl font-black text-foreground opacity-5 select-none">
@@ -140,7 +215,7 @@ export default function Experience() {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-surface-card/30 backdrop-blur-xl border border-border-subtle p-6 md:p-10 rounded-xl relative overflow-hidden shadow-lg"
+                className="bg-surface-card/30 backdrop-blur-xl border border-border-subtle p-6 md:p-10 rounded-xl relative overflow-clip shadow-lg"
               >
                  {/* ID Watermark */}
                  <div className="absolute -top-6 -right-6 text-9xl font-black text-foreground/[0.04] select-none pointer-events-none">
@@ -197,34 +272,7 @@ export default function Experience() {
                         </div>
 
                         {/* Stats / Metrics Side */}
-                        <div className="space-y-6">
-                           <div className="bg-surface-strong border border-border-subtle p-5 rounded-lg">
-                              <h4 className="text-xs font-bold text-muted mb-4 uppercase tracking-wider">
-                                At a Glance
-                              </h4>
-                              <div className="grid grid-cols-2 gap-4">
-                                {Object.entries(selectedExp.glance).map(([key, value]) => (
-                                  <div key={key}>
-                                    <div className="text-2xl font-mono text-foreground font-bold">{value}</div>
-                                    <div className="text-xs text-muted uppercase">{key.replace('_', ' ')}</div>
-                                  </div>
-                                ))}
-                              </div>
-                           </div>
-                           
-                           <div className="bg-surface-strong border border-border-subtle p-5 rounded-lg">
-                              <h4 className="text-xs font-bold text-muted mb-4 uppercase tracking-wider">
-                                Technologies & Methods
-                              </h4>
-                              <div className="flex flex-wrap gap-2">
-                                {selectedExp.stack.map((tech: string) => (
-                                  <span key={tech} className="px-2 py-1 bg-surface-card/30 backdrop-blur-xl border border-border-subtle rounded text-xs text-text-soft font-mono">
-                                    {tech}
-                                  </span>
-                                ))}
-                              </div>
-                           </div>
-                        </div>
+                        <RoleReadout role={selectedExp} />
                     </div>
                  </div>
 

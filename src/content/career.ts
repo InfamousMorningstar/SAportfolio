@@ -62,23 +62,24 @@ export const roles: Role[] = [
     type: 'Full-Time',
     roleCode: 'SEO-GEO',
     description:
-      'SEO, GEO and web development for ABM College and Edison College, two private career colleges under the same management, and for Alivio Care, a Calgary home care agency. I joined in admissions in October 2026, moved to SEO in November, and now also build and maintain the websites: on-page optimization, keyword research, search reporting and site work across all three. I also work on GEO (generative engine optimization): keeping the sites clean and well-structured so AI search tools and LLMs can read, understand and cite them accurately. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
+      'SEO, GEO and web development for ABM College and Edison College, two private career colleges under the same management, and for Alivio Care, a Calgary home care agency. I joined in admissions in October 2026, moved to SEO in November, and now also build and maintain the websites: on-page and off-page SEO, including backlink building, keyword research, search reporting and site work across all three. I also work on GEO (generative engine optimization): keeping the sites clean and well-structured so AI search tools and LLMs can read, understand and cite them accurately. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
     glance: {
       scope: 'SEO · GEO · CRM',
       tools: 'GA · Zoho',
       overlap: 'Held with AHMXD',
     },
     responsibilities: [
-      'Optimize site content for search — page titles, meta descriptions, headings, URLs and image alt text',
+      'On-page SEO: optimize site content for search — page titles, meta descriptions, headings, URLs and image alt text',
       'Run keyword and competitor research to shape website content and blog topics',
       'Optimize the sites for AI search (GEO) — clean semantic markup, structured data and clear, citable content so LLM-based search tools pick them up accurately',
       'Track rankings and traffic in Google Analytics and Search Console, and report on SEO performance',
-      'Audit the site for SEO issues and broken links; support link-building and Google Business Profile updates',
+      'Off-page SEO: build backlinks and keep Google Business Profile up to date to grow each site’s authority',
+      'Audit the sites for technical SEO issues and broken links',
       'Administer Zoho CRM — fields, layouts, workflows and data upkeep for the teams that rely on it',
       'Build automations that replace repetitive manual steps in marketing and admissions processes',
       'Started at ABM as an Admissions Advisor (Oct – Nov 2026), guiding prospective students from first inquiry to enrolment',
     ],
-    stack: ['SEO', 'GEO / AI Search', 'Structured Data', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
+    stack: ['On-page SEO', 'Off-page SEO', 'Link Building', 'GEO / AI Search', 'Structured Data', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
   },
   {
     id: 'EXP-02',
