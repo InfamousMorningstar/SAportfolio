@@ -19,6 +19,8 @@ export interface Project {
   slug: string;
   title: string;
   shot: string;
+  /** Keep the entire app screen visible inside a tablet frame. */
+  tabletPreview?: boolean;
   category: string;
   tier: Tier;
   description: string;
@@ -40,6 +42,8 @@ export interface Project {
   featured: boolean;
 }
 
+export const SAFEHAVEN_REPO = 'https://github.com/InfamousMorningstar/SafeHaven';
+
 export const projects: Project[] = [
   {
     id: 2,
@@ -56,9 +60,28 @@ export const projects: Project[] = [
     caseStudy: '',
     gradient: 'from-orange-500 to-red-600',
     resumeBullets: [
-      'Paid client engagement. Scoped the build with the owner, produced a mockup for sign-off, then delivered the platform end to end as sole developer.',
-      'Built on Next.js 15 and Supabase with a secure internal dashboard for inventory management and Zod for runtime schema validation.',
-      'Replaced a manual inquiry process with structured lead tracking and CARFAX report integration, giving the business one place to manage listings and enquiries.',
+      'Built a secure dealership dashboard as the sole developer. Replaced manual inquiry tracking with a single view of inventory, leads and CARFAX reports.',
+    ],
+    onResume: true,
+    featured: true,
+  },
+  {
+    id: 8,
+    slug: 'safehaven',
+    title: 'SafeHaven',
+    shot: '/works/safehaven.png',
+    tabletPreview: true,
+    category: 'Android kiosk',
+    tier: 'client',
+    description:
+      'Visitors at Safe Haven for Animals sign waivers offline. Staff can search and back up PDFs.',
+    tech: ['Kotlin', 'Jetpack Compose', 'Room'],
+    github: SAFEHAVEN_REPO,
+    demo: '',
+    caseStudy: '',
+    gradient: 'from-violet-500 to-fuchsia-400',
+    resumeBullets: [
+      'Built an offline Android kiosk for Safe Haven for Animals. It captures visitor and guardian signatures, saves signed PDFs and lets staff search and back up records.',
     ],
     onResume: true,
     featured: true,
@@ -78,9 +101,7 @@ export const projects: Project[] = [
     caseStudy: '',
     gradient: 'from-rose-400 to-amber-400',
     resumeBullets: [
-      'Paid client engagement. Produced a mockup, took it through sign-off with the owner, then built and shipped the site solo — including a further round of changes requested after sign-off.',
-      'Single-page marketing site for a licensed childcare provider: programmes, daily schedule, photo gallery with lightbox, and an enquiry form.',
-      'Built with accessibility in mind — skip-to-content link, descriptive alt text across the gallery, and properly labelled form fields.',
+      'Designed and built a childcare website with a daily schedule, accessible photo gallery and labelled inquiry form.',
     ],
     onResume: true,
     featured: true,
@@ -100,8 +121,7 @@ export const projects: Project[] = [
     caseStudy: '/work/cdn-captain',
     gradient: 'from-emerald-500 to-teal-500',
     resumeBullets: [
-      'Paid client engagement. Community platform with live server status via GameDig, launcher-verified mod inventories, news ingestion and a searchable error-code diagnostics hub.',
-      'Also built and self-host CDN_Captain, the retrieval-first support bot serving the same community.',
+      'Built a community site with live server status and searchable error codes. I also built and host its support bot, CDN_Captain.',
     ],
     onResume: true,
     featured: true,
@@ -120,11 +140,7 @@ export const projects: Project[] = [
     demo: AHMXD_SITE,
     caseStudy: '',
     gradient: 'from-violet-500 to-indigo-600',
-    resumeBullets: [
-      'Founded an independent web and IT practice in Calgary — defined the services, pricing and a six-stage engagement model, and do the engineering myself.',
-      'Designed and shipped its public site: transparent pricing, a stated process, and an offering spanning sites, web applications, hosting and office IT.',
-    ],
-    onResume: true,
+    onResume: false,
     featured: true,
   },
   {
@@ -142,8 +158,7 @@ export const projects: Project[] = [
     caseStudy: '',
     gradient: 'from-zinc-400 to-red-600',
     resumeBullets: [
-      'In progress: Windows static analyzer that reports what an untrusted executable appears capable of without executing or uploading it.',
-      'PE/CLR parsing that cites exact imports, strings and IL as evidence, behind a fail-closed isolation core.',
+      'Building a Windows tool that inspects executable files locally and explains their likely behaviour without running them.',
     ],
     onResume: true,
     featured: false,
@@ -163,8 +178,7 @@ export const projects: Project[] = [
     caseStudy: '',
     gradient: 'from-blue-600 to-cyan-500',
     resumeBullets: [
-      'Built an interactive 3D educational experience with Three.js and React Three Fiber.',
-      'Optimised WebGL rendering of particle systems and timelines for consumer hardware.',
+      'Built an interactive history timeline and optimized WebGL animations for consumer hardware.',
     ],
     onResume: true,
     featured: false,

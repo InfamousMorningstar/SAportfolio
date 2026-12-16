@@ -52,7 +52,7 @@ export default function Hero() {
             {/* The day-job skills, kept as an aside so they widen the picture
                 without diluting the headline above. */}
             <p className="font-mono text-[11px] md:text-xs tracking-wide text-muted-soft mb-6 md:mb-8">
-                <span className="text-accent">{'//'}</span> also: technical SEO &middot; GEO / AI search &middot; Zoho CRM administration &middot; workflow automation
+                <span className="text-accent">{'//'}</span> WordPress &middot; technical SEO &middot; AEO &amp; GEO &middot; conversion tracking
             </p>
             
             <div className="flex justify-end mb-6 md:mb-8">

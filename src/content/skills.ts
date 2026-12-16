@@ -1,4 +1,5 @@
 import type { Tier } from './types';
+import { SAFEHAVEN_REPO } from './projects';
 
 /*
  * Skills, with provenance and evidence.
@@ -28,6 +29,8 @@ export interface SkillDomain {
   blurb: string;
   skills: Skill[];
 }
+
+const webExperience = { label: 'ABM College, Edison College & Alivio Care', href: '/#experience' };
 
 export const skillDomains: SkillDomain[] = [
   {
@@ -130,6 +133,12 @@ export const skillDomains: SkillDomain[] = [
         evidence: { label: 'Inter-Freight, CDN DayZ', href: '/#projects' },
       },
       {
+        name: 'Kotlin / Jetpack Compose',
+        tier: 'client',
+        evidence: { label: 'SafeHaven', href: SAFEHAVEN_REPO },
+        note: 'I built an offline Android waiver kiosk with touch signatures, PDF generation and a searchable Room database.',
+      },
+      {
         name: 'SQLite',
         tier: 'client',
         evidence: { label: 'CDN_Captain fact store', href: '/work/cdn-captain#architecture' },
@@ -208,33 +217,39 @@ export const skillDomains: SkillDomain[] = [
     blurb: 'The systems a business actually runs on — being found, and keeping track of the people who find it.',
     skills: [
       {
+        name: 'WordPress',
+        tier: 'professional',
+        evidence: webExperience,
+        note: 'I build campaign and program pages, maintain forms and handle plugin updates, backups and security checks.',
+      },
+      {
         name: 'SEO',
         tier: 'professional',
-        evidence: { label: 'ABM & Edison College', href: '/#experience' },
-        note: 'On-page optimization — titles, meta descriptions, headings, URLs, alt text — and off-page work: backlink building and Google Business Profile. Plus keyword and competitor research and site audits.',
+        evidence: webExperience,
+        note: 'I map keywords to pages, audit indexing and site speed, improve internal links and maintain backlinks and local listings.',
       },
       {
-        name: 'GEO / AI search optimization',
+        name: 'AEO & GEO',
         tier: 'professional',
-        evidence: { label: 'ABM & Edison College', href: '/#experience' },
-        note: 'Making sites easy for LLM-based search to read and cite — semantic markup, structured data and clear, well-organised content.',
+        evidence: webExperience,
+        note: 'I write concise answers to common questions, add structured data and check how search engines and AI tools describe college programs.',
       },
       {
-        name: 'Google Analytics & Search Console',
+        name: 'Google Analytics 4 & Search Console',
         tier: 'professional',
-        evidence: { label: 'ABM & Edison College', href: '/#experience' },
-        note: 'Tracking rankings and traffic, and reporting on what moved.',
+        evidence: webExperience,
+        note: 'I test tags with the marketing team and report monthly on rankings, organic traffic, AI referrals and conversions.',
       },
       {
         name: 'CRM administration',
         tier: 'professional',
-        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        evidence: { label: 'ABM College & Edison College', href: '/#experience' },
         note: 'Zoho CRM — fields, layouts, workflows and data upkeep for a team that runs on it.',
       },
       {
         name: 'Workflow automation',
         tier: 'professional',
-        evidence: { label: 'ABM & Edison College', href: '/#experience' },
+        evidence: { label: 'ABM College & Edison College', href: '/#experience' },
         note: 'Automations that take repetitive manual steps off the marketing and admissions teams.',
       },
     ],

@@ -7,7 +7,6 @@ import { profile, roles, education, certifications } from '@/content/career';
 import { resumeProjects } from '@/content/projects';
 import { skillDomains } from '@/content/skills';
 import { caseStudies } from '@/content/case-studies';
-import { incidents } from '@/content/incidents';
 
 /*
  * Generated resume.
@@ -77,7 +76,7 @@ export default function ResumePage() {
         </div>
       </div>
 
-      <div className="max-w-[21cm] mx-auto bg-white shadow-2xl print:shadow-none print:w-full p-5 sm:p-[1.6cm] relative">
+      <div className="max-w-[21cm] mx-auto bg-white shadow-2xl print:shadow-none print:w-full p-5 sm:p-[1.6cm] print:p-0 relative">
         {/* Header */}
         <header className="border-b-2 border-black pb-5 mb-6">
           <h1 className="text-4xl font-black uppercase tracking-tight mb-1 text-center">
@@ -124,7 +123,7 @@ export default function ResumePage() {
                 Employment
               </h2>
               {roles.map((role) => (
-                <div key={role.id} className="mb-3.5">
+                <div key={role.id} className="mb-3.5 print:break-inside-avoid">
                   <div className="flex justify-between items-baseline">
                     <h3 className="font-bold text-sm">{role.title}</h3>
                     <span className="text-[11px] font-mono text-zinc-500">{role.period}</span>
@@ -134,7 +133,7 @@ export default function ResumePage() {
                     <span className="text-[11px] text-zinc-500">{role.location}</span>
                   </div>
                   <ul className="list-disc list-outside ml-4 text-sm text-zinc-700 space-y-0.5">
-                    {role.responsibilities.map((r, i) => (
+                    {(role.resumeBullets ?? role.responsibilities).map((r, i) => (
                       <li key={i}>{r}</li>
                     ))}
                   </ul>
@@ -143,13 +142,13 @@ export default function ResumePage() {
             </section>
 
             {/* Projects — derived */}
-            <section>
+            <section className="print:break-before-page">
               <h2 className="text-base font-black uppercase border-b border-black mb-3">
                 Selected Projects
               </h2>
               {resumeProjects.map((project) => (
-                <div key={project.slug} className="mb-3.5">
-                  <div className="flex justify-between items-baseline">
+                <div key={project.slug} className="mb-3.5 print:break-inside-avoid">
+                  <div className="flex justify-between items-baseline gap-2">
                     <h3 className="font-bold text-sm">
                       {project.title}
                       <span className="ml-2 text-[10px] font-mono font-normal uppercase text-zinc-500">
@@ -179,40 +178,21 @@ export default function ResumePage() {
 
             {/* Flagship infrastructure — derived from the case study */}
             {flagship && (
-              <section>
+              <section className="print:break-inside-avoid">
                 <h2 className="text-base font-black uppercase border-b border-black mb-3">
                   Infrastructure
                 </h2>
                 <div className="mb-1 flex justify-between items-baseline">
-                  <h3 className="font-bold text-sm">
-                    {flagship.title} — self-hosted infrastructure lab
-                  </h3>
+                  <h3 className="font-bold text-sm">{flagship.title}</h3>
                   <span className="text-[11px] font-mono text-zinc-500">{flagship.period}</span>
                 </div>
-                <p className="text-[11px] text-zinc-500 italic mb-1.5">
+                <a
+                  href={`https://${profile.site}/work/${flagship.slug}`}
+                  className="block text-[11px] text-blue-600 hover:underline mb-1.5"
+                >
                   {profile.site}/work/{flagship.slug}
-                </p>
-                <ul className="list-disc list-outside ml-4 text-sm text-zinc-700 space-y-1">
-                  <li>{flagship.summary}</li>
-                  {flagship.decisions?.slice(0, 2).map((d) => (
-                    <li key={d.question}>
-                      <span className="font-semibold">{d.chose}.</span> {d.reasoning.split('. ')[0]}.
-                    </li>
-                  ))}
-                  {incidents
-                    .filter((i) => i.system === flagship.slug)
-                    .map((i) => (
-                      <li key={i.id}>
-                        <span className="font-semibold">{i.rootCause.split('.')[0]}.</span>{' '}
-                        {i.lesson.split('. ')[0]}.
-                      </li>
-                    ))}
-                  {flagship.performance?.slice(0, 2).map((m) => (
-                    <li key={m.metric}>
-                      {m.metric}: {m.value}.
-                    </li>
-                  ))}
-                </ul>
+                </a>
+                <p className="text-sm text-zinc-700">{flagship.summary}</p>
               </section>
             )}
           </main>
@@ -272,7 +252,7 @@ export default function ResumePage() {
               })()}
             </section>
 
-            <section>
+            <section className="print:break-inside-avoid">
               <h2 className="text-base font-black uppercase border-b border-black mb-3">
                 Certifications &amp; Courses
               </h2>
@@ -308,13 +288,6 @@ export default function ResumePage() {
               </ul>
             </section>
           </aside>
-        </div>
-
-        <div className="mt-8 border-t border-dashed border-zinc-300 pt-3 text-center">
-          <p className="text-[9px] text-zinc-500 font-mono">
-            Generated from {profile.site} — architecture, decisions and incidents documented in full
-            at {profile.site}/work
-          </p>
         </div>
       </div>
 

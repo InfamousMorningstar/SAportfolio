@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { FaCode, FaUniversity, FaMapMarkerAlt } from 'react-icons/fa';
-import { AHMXD_SITE, ABM_SITE, EDISON_SITE } from '@/content/career';
+import { AHMXD_SITE, ABM_SITE, EDISON_SITE, ALIVIO_SITE } from '@/content/career';
 
 export default function About() {
   return (
@@ -41,10 +41,13 @@ export default function About() {
              </h3>
              <div className="space-y-6 text-lg xl:text-xl text-muted leading-relaxed font-light">
                 <p>
-                  I am the founder and principal engineer of <a href={AHMXD_SITE} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:text-accent2 transition-colors">AHMXD Technologies</a>, an independent web and IT practice in Calgary, and a <span className="text-accent font-medium">IT Software Development graduate from the Southern Alberta Institute of Technology (SAIT)</span>, currently completing a <span className="text-accent2 font-medium">Bachelor of Computer Information Systems</span> at Mount Royal University.
+                  I’m the founder and principal engineer of <a href={AHMXD_SITE} target="_blank" rel="noopener noreferrer" className="text-accent font-medium hover:text-accent2 transition-colors">AHMXD Technologies</a>, an independent web and IT practice based in Calgary. I hold an <span className="text-accent font-medium">IT Software Development diploma from SAIT</span> and have pursued further studies in <span className="text-accent2 font-medium">Computer Information Systems</span> at Mount Royal University.
                 </p>
                 <p>
-                  My work spans <span className="text-accent font-medium">full-stack development</span>, <span className="text-accent2 font-medium">self-hosted infrastructure</span>, and the operations that keep both running. By day I&apos;m on the marketing side at <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM</a> and <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> &mdash; <span className="text-accent font-medium">SEO</span>, <span className="text-accent font-medium">GEO</span> for AI search, <span className="text-accent2 font-medium">Zoho CRM administration</span>, and automating the repetitive parts of the team&apos;s workflow. Before that I spent 7+ years in customer service at Circle K, which taught me to explain systems to the people who depend on them, a six-month IT analyst contract at Suncor Energy in Fort McMurray, and 11 months as an assembler at DIRTT.
+                  At <a href={ABM_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">ABM College</a>, <a href={EDISON_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Edison College</a> and <a href={ALIVIO_SITE} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline decoration-accent/40 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">Alivio Care</a>, I work across <span className="text-accent font-medium">web development</span>, technical SEO, answer engine optimization (AEO) and generative engine optimization (GEO). I build and maintain websites, improve search visibility and help organizations adapt to how people discover information through AI.
+                </p>
+                <p>
+                  Outside of work, I run my own <span className="text-accent2 font-medium">self-hosted infrastructure</span>, experiment with automation and build software that solves practical problems. My background in IT support, manufacturing and customer service shapes how I approach engineering, with an emphasis on reliability, usability and solving real-world problems.
                 </p>
              </div>
           </motion.div>
@@ -138,8 +141,9 @@ export default function About() {
                    'Python & TypeScript',
                    'Incident response',
                    'Backup & recovery',
-                   'SEO',
-                   'GEO / AI search',
+                   'WordPress',
+                   'Technical SEO',
+                   'AEO & GEO',
                    'Zoho CRM',
                    'Automation',
                 ].map((capability) => (

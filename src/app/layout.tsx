@@ -62,11 +62,11 @@ const structuredData = {
       image: 'https://portfolio.ahmxd.net/images/profile-photo-1280.webp',
       email: 'mailto:s.ahmad0147@gmail.com',
       jobTitle: currentRoles.map((role) => role.title),
-      worksFor: currentRoles.map((role) => ({
-        '@type': 'Organization',
-        name: role.company,
-        ...(role.companyLinks?.[0] ? { url: role.companyLinks[0].href } : {}),
-      })),
+      worksFor: currentRoles.flatMap((role) =>
+        role.companyLinks?.length
+          ? role.companyLinks.map(({ label, href }) => ({ '@type': 'Organization', name: label, url: href }))
+          : [{ '@type': 'Organization', name: role.company }],
+      ),
       alumniOf: education
         .filter((study) => study.status === 'completed')
         .map((study) => ({ '@type': 'EducationalOrganization', name: study.institution })),
@@ -90,7 +90,9 @@ const structuredData = {
         'Python',
         'TypeScript',
         'Next.js',
+        'WordPress',
         'Technical SEO',
+        'Answer engine optimization',
         'Generative engine optimization',
         'Zoho CRM',
       ],

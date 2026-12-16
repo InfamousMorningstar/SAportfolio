@@ -117,7 +117,8 @@ export default function Projects() {
       style={{ ['--cards' as string]: projects.length }}
       className="relative h-[calc(100vh_+_var(--cards)_*_40vh)] md:h-[calc(100vh_+_var(--cards)_*_24vh)]"
     >
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden bg-surface-strong transition-colors duration-500">
+      {/* Clip without creating a second scroll container when a card link receives focus. */}
+      <div className="sticky top-0 flex h-screen items-center overflow-clip bg-surface-strong transition-colors duration-500">
         
         {/* Abstract Background Elements */}
         <div className="absolute inset-0 w-full h-full pointer-events-none">
@@ -174,17 +175,25 @@ export default function Projects() {
                       worse still — the lighter screenshots washed the text out
                       completely. The top band is the only place with real room.
                     */}
-                    <div className="relative h-[35%] shrink-0 overflow-hidden bg-surface-strong border-b border-border-subtle">
+                    <div className={`relative h-[35%] shrink-0 overflow-hidden border-b border-border-subtle ${
+                      project.tabletPreview
+                        ? 'flex items-center justify-center bg-gradient-to-br from-violet-300 via-purple-100 to-amber-100 p-3'
+                        : 'bg-surface-strong'
+                    }`}>
                         {/* Raw <img> is deliberate: next/image's optimiser
                             cannot run under `output: 'export'`, so <Image>
                             would either fail the build or add nothing here. */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src={project.shot}
-                            alt={`Screenshot of ${project.title}`}
+                            alt={project.tabletPreview ? `${project.title} welcome screen on an Android tablet` : `Screenshot of ${project.title}`}
                             loading="lazy"
                             decoding="async"
-                            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                            className={`transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
+                              project.tabletPreview
+                                ? 'max-h-full max-w-full rounded-xl border-[6px] border-zinc-900 shadow-lg'
+                                : 'h-full w-full object-cover object-top'
+                            }`}
                         />
                         {/* Ties each screenshot to its card's colour so six very
                             different sites still read as one set. */}

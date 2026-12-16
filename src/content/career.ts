@@ -28,8 +28,10 @@ export interface Role {
   description: string;
   /** Short factual attributes. No invented metrics. */
   glance: Record<string, string>;
-  /** Bullets, used on both the site and the resume. */
+  /** Full portfolio bullets, also the default for the resume. */
   responsibilities: string[];
+  /** Shorter highlights shared by the HTML, PDF and plain-text resumes. */
+  resumeBullets?: string[];
   /** Methods and equipment rather than "technologies" for non-software roles. */
   stack: string[];
 }
@@ -50,9 +52,9 @@ export const roles: Role[] = [
   {
     id: 'EXP-01',
     title: 'SEO, GEO & Web Developer',
-    company: 'ABM, Edison College & Alivio Care',
+    company: 'ABM College, Edison College & Alivio Care',
     companyLinks: [
-      { label: 'ABM', href: ABM_SITE },
+      { label: 'ABM College', href: ABM_SITE },
       { label: 'Edison College', href: EDISON_SITE },
       { label: 'Alivio Care', href: ALIVIO_SITE },
     ],
@@ -62,24 +64,36 @@ export const roles: Role[] = [
     type: 'Full-Time',
     roleCode: 'SEO-GEO',
     description:
-      'SEO, GEO and web development for ABM College and Edison College, two private career colleges under the same management, and for Alivio Care, a Calgary home care agency. I joined in admissions in October 2026, moved to SEO in November, and now also build and maintain the websites: on-page and off-page SEO, including backlink building, keyword research, search reporting and site work across all three. I also work on GEO (generative engine optimization): keeping the sites clean and well-structured so AI search tools and LLMs can read, understand and cite them accurately. Alongside SEO I handle Zoho CRM administration and build automations that take repetitive work off the team. Held alongside running AHMXD Technologies.',
+      'I build and maintain WordPress sites for two career colleges and a Calgary home care agency. I joined ABM College as an Admissions Advisor in October 2026 and moved into web development and search optimization in November. My work with the colleges has also included managing Zoho CRM and automating marketing and admissions workflows.',
     glance: {
-      scope: 'SEO · GEO · CRM',
-      tools: 'GA · Zoho',
+      scope: 'Web · SEO · AEO · GEO',
+      tools: 'WordPress · GA4 · GTM',
       overlap: 'Held with AHMXD',
     },
     responsibilities: [
-      'On-page SEO: optimize site content for search — page titles, meta descriptions, headings, URLs and image alt text',
-      'Run keyword and competitor research to shape website content and blog topics',
-      'Optimize the sites for AI search (GEO) — clean semantic markup, structured data and clear, citable content so LLM-based search tools pick them up accurately',
-      'Track rankings and traffic in Google Analytics and Search Console, and report on SEO performance',
-      'Off-page SEO: build backlinks and keep Google Business Profile up to date to grow each site’s authority',
-      'Audit the sites for technical SEO issues and broken links',
-      'Administer Zoho CRM — fields, layouts, workflows and data upkeep for the teams that rely on it',
-      'Build automations that replace repetitive manual steps in marketing and admissions processes',
-      'Started at ABM as an Admissions Advisor (Oct – Nov 2026), guiding prospective students from first inquiry to enrolment',
+      'Build search-optimized landing pages for campaigns and programs with marketing, design and admissions teams',
+      'Update WordPress content, images, forms, plugins and themes. Run backups and basic security checks',
+      'Use HTML, CSS and JavaScript to improve load times and fix layout and form errors across browsers and mobile devices',
+      'Keep program details, fees and intake dates consistent across college websites and third-party listings',
+      'Research keywords, map them to pages and update title tags, meta descriptions, headings and image alt text',
+      'Audit site speed, indexing, schema and sitemaps. Monitor Google Search Console and resolve reported issues',
+      'Fix broken links and crawl errors, improve site structure and link related pages',
+      'Add and maintain FAQ, Course and Organization structured data',
+      'Write FAQs with question-based headings and concise answers for featured snippets, People Also Ask and voice search',
+      'Optimize program content so Google AI Overviews, ChatGPT, Perplexity and Gemini can find, cite and recommend it',
+      'Build backlinks and maintain directory listings and Google Business Profiles',
+      'Install and test Google Analytics 4 (GA4), Google Tag Manager (GTM) and Meta Pixel tracking with marketing',
+      'Monitor how the colleges appear in search results and AI answers. Report monthly on rankings, organic traffic, AI referrals and conversions',
+      'Adapt SEO, AEO and GEO practices as Google updates its search algorithms',
     ],
-    stack: ['On-page SEO', 'Off-page SEO', 'Link Building', 'GEO / AI Search', 'Structured Data', 'Google Analytics', 'Search Console', 'Zoho CRM', 'Automation'],
+    resumeBullets: [
+      'Build WordPress landing pages with marketing, design and admissions. Keep program fees and intake dates accurate across listings',
+      'Update plugins, run backups and check site security. Fix mobile layouts and forms with HTML, CSS and JavaScript',
+      'Map keywords to pages, improve internal links and resolve crawl and indexing issues in Google Search Console',
+      'Write FAQs and add structured data for featured snippets and AI search results (AEO and GEO)',
+      'Test GA4, GTM and Meta Pixel tracking. Report monthly on rankings, organic traffic, AI referrals and conversions',
+    ],
+    stack: ['WordPress', 'HTML', 'CSS', 'JavaScript', 'Technical SEO', 'On-page SEO', 'Off-page SEO', 'AEO', 'GEO / AI Search', 'Structured Data', 'Search Console', 'GA4', 'GTM', 'Meta Pixel'],
   },
   {
     id: 'EXP-02',
@@ -103,6 +117,10 @@ export const roles: Role[] = [
       'Build business sites and web applications — inventory, bookings and admin dashboards behind authenticated access',
       'Run hosting and care as an ongoing service: domains, SSL, deploys, updates and analytics',
       'Provide the infrastructure side under the same roof — storage, backups, remote access and office IT setup',
+    ],
+    resumeBullets: [
+      'Build client websites and web apps for inventory, bookings and lead tracking, from first mockup through launch',
+      'Manage hosting, domains, backups, remote access and ongoing IT support',
     ],
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Docker', 'Vercel'],
   },
@@ -128,6 +146,9 @@ export const roles: Role[] = [
       'Mentored new team members on assembly procedures and safety protocols',
       'Fabricated the steel drive enclosure still in service in my home infrastructure',
     ],
+    resumeBullets: [
+      'Operated CNC equipment, assembled architectural panels and trained new team members',
+    ],
     stack: ['CNC Machining', 'Precision Assembly', 'Fabrication', 'Lean Mfg'],
   },
   {
@@ -150,6 +171,9 @@ export const roles: Role[] = [
       'Provided day-to-day IT support to site employees: troubleshooting hardware, software and account issues',
       'Tracked the loaner laptop pool, recording each device issued to an employee and following up on returns',
       'Prepared returned loaners for reissue so devices were ready when the next request came in',
+    ],
+    resumeBullets: [
+      'Resolved hardware, software and account issues and managed the site’s loaner laptop inventory',
     ],
     stack: ['IT Support', 'Asset Tracking', 'Hardware', 'Windows'],
   },
@@ -174,6 +198,9 @@ export const roles: Role[] = [
       'Maintained inventory systems and coordinated stock replenishment',
       'Trained and supervised new employees on company procedures',
       'Held this role concurrently with full-time work at DIRTT and full-time studies',
+    ],
+    resumeBullets: [
+      'Handled customer issues, tracked stock and trained staff',
     ],
     stack: ['Inventory Mgmt', 'Leadership', 'Conflict Resolution', 'Financial Rec.'],
   },
@@ -262,5 +289,5 @@ export const profile = {
   github: 'github.com/InfamousMorningstar',
   linkedin: 'linkedin.com/in/salman-ahmad-6788811b6',
   summary:
-    'Founder and principal engineer of AHMXD Technologies, an independent web and IT practice in Calgary, currently also handling SEO, GEO (AI search optimization), Zoho CRM administration and workflow automation at ABM and Edison College. IT Software Development diploma (SAIT, 2023), completing a Bachelor of Computer Information Systems (BCIS) at Mount Royal University, with two paid client platforms delivered end to end as sole developer. Self-taught across the infrastructure side: I run a 38-container self-hosted environment on ~109 TiB of dual-parity ZFS (including the drive enclosure, which I fabricated myself) and document its architecture, trade-offs and failures rather than only its successes. Looking for a junior software developer, junior systems administrator or technical SEO/GEO role.',
+    'Calgary software developer specializing in web applications, technical SEO and Linux infrastructure. I run an independent web and IT practice and manage WordPress sites for two colleges and a home care agency.',
 };
